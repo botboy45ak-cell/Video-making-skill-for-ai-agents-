@@ -1,0 +1,4 @@
+# Core (all optional — pipeline degrades gracefully)
+edge-tts>=6.1.9        # free Microsoft Edge neural TTS
+# faster-whisper>=1.0.0  # real word timings from any audio (needs model download)
+# requests>=2.31.0       # stock providers

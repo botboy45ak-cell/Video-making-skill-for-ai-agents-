@@ -1,0 +1,1130 @@
+{
+  "meta": {
+    "title": "Ship a video without a timeline",
+    "thumbnailText": "Ship video, not timelines",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationInFrames": 1715,
+    "brand": {
+      "primary": "#6366F1",
+      "accent": "#22D3EE",
+      "bg": "#0B1020",
+      "text": "#F8FAFC"
+    }
+  },
+  "audio": {
+    "voiceover": null,
+    "music": "music/bed.wav",
+    "musicVolume": 0.15
+  },
+  "captions": "captions/captions.json",
+  "captionWords": [
+    {
+      "w": "You",
+      "s": 0.0,
+      "e": 0.354,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "can",
+      "s": 0.385,
+      "e": 0.738,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "ship",
+      "s": 0.769,
+      "e": 1.123,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "a",
+      "s": 1.154,
+      "e": 1.508,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "polished",
+      "s": 1.538,
+      "e": 1.892,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "video",
+      "s": 1.923,
+      "e": 2.277,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "without",
+      "s": 2.308,
+      "e": 2.662,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "ever",
+      "s": 2.692,
+      "e": 3.046,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "opening",
+      "s": 3.077,
+      "e": 3.431,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "a",
+      "s": 3.462,
+      "e": 3.815,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "timeline.",
+      "s": 3.846,
+      "e": 4.2,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "Here",
+      "s": 4.231,
+      "e": 4.585,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "is",
+      "s": 4.615,
+      "e": 4.969,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "the",
+      "s": 5.0,
+      "e": 5.354,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "whole",
+      "s": 5.385,
+      "e": 5.738,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "pipeline,",
+      "s": 5.769,
+      "e": 6.123,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "in",
+      "s": 6.154,
+      "e": 6.508,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "code.",
+      "s": 6.538,
+      "e": 6.892,
+      "scene": "hook",
+      "emphasis": false
+    },
+    {
+      "w": "Stage",
+      "s": 7.243,
+      "e": 7.597,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "one",
+      "s": 7.628,
+      "e": 7.982,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "is",
+      "s": 8.012,
+      "e": 8.366,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "the",
+      "s": 8.397,
+      "e": 8.751,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "brief.",
+      "s": 8.782,
+      "e": 9.135,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "Stage",
+      "s": 9.166,
+      "e": 9.52,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "two",
+      "s": 9.551,
+      "e": 9.905,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "turns",
+      "s": 9.935,
+      "e": 10.289,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "it",
+      "s": 10.32,
+      "e": 10.674,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "into",
+      "s": 10.705,
+      "e": 11.058,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "a",
+      "s": 11.089,
+      "e": 11.443,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "script:",
+      "s": 11.474,
+      "e": 11.828,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "scenes,",
+      "s": 11.858,
+      "e": 12.212,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "narration,",
+      "s": 12.243,
+      "e": 12.597,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "and",
+      "s": 12.628,
+      "e": 12.982,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "on-screen",
+      "s": 13.012,
+      "e": 13.366,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "text",
+      "s": 13.397,
+      "e": 13.751,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "in",
+      "s": 13.782,
+      "e": 14.135,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "one",
+      "s": 14.166,
+      "e": 14.52,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "JSON",
+      "s": 14.551,
+      "e": 14.905,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "file.",
+      "s": 14.935,
+      "e": 15.289,
+      "scene": "brief-script",
+      "emphasis": false
+    },
+    {
+      "w": "Stage",
+      "s": 15.64,
+      "e": 15.994,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "three",
+      "s": 16.025,
+      "e": 16.378,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "generates",
+      "s": 16.409,
+      "e": 16.763,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "the",
+      "s": 16.794,
+      "e": 17.148,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "voiceover",
+      "s": 17.178,
+      "e": 17.532,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "for",
+      "s": 17.563,
+      "e": 17.917,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "free,",
+      "s": 17.948,
+      "e": 18.302,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "and",
+      "s": 18.332,
+      "e": 18.686,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "records",
+      "s": 18.717,
+      "e": 19.071,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "a",
+      "s": 19.102,
+      "e": 19.455,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "timestamp",
+      "s": 19.486,
+      "e": 19.84,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "for",
+      "s": 19.871,
+      "e": 20.225,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "every",
+      "s": 20.255,
+      "e": 20.609,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "single",
+      "s": 20.64,
+      "e": 20.994,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "word.",
+      "s": 21.025,
+      "e": 21.378,
+      "scene": "voiceover",
+      "emphasis": false
+    },
+    {
+      "w": "Stage",
+      "s": 21.729,
+      "e": 22.083,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "four",
+      "s": 22.114,
+      "e": 22.468,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "pulls",
+      "s": 22.498,
+      "e": 22.852,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "images",
+      "s": 22.883,
+      "e": 23.237,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "and",
+      "s": 23.268,
+      "e": 23.622,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "music,",
+      "s": 23.652,
+      "e": 24.006,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "or",
+      "s": 24.037,
+      "e": 24.391,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "falls",
+      "s": 24.422,
+      "e": 24.775,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "back",
+      "s": 24.806,
+      "e": 25.16,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "to",
+      "s": 25.191,
+      "e": 25.545,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "gradients,",
+      "s": 25.575,
+      "e": 25.929,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "so",
+      "s": 25.96,
+      "e": 26.314,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "a",
+      "s": 26.345,
+      "e": 26.698,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "missing",
+      "s": 26.729,
+      "e": 27.083,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "key",
+      "s": 27.114,
+      "e": 27.468,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "never",
+      "s": 27.498,
+      "e": 27.852,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "blocks",
+      "s": 27.883,
+      "e": 28.237,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "the",
+      "s": 28.268,
+      "e": 28.622,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "render.",
+      "s": 28.652,
+      "e": 29.006,
+      "scene": "assets",
+      "emphasis": false
+    },
+    {
+      "w": "Stage",
+      "s": 29.357,
+      "e": 29.711,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "five",
+      "s": 29.742,
+      "e": 30.095,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "builds",
+      "s": 30.126,
+      "e": 30.48,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "captions",
+      "s": 30.511,
+      "e": 30.865,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "from",
+      "s": 30.895,
+      "e": 31.249,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "those",
+      "s": 31.28,
+      "e": 31.634,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "timings,",
+      "s": 31.665,
+      "e": 32.018,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "as",
+      "s": 32.049,
+      "e": 32.403,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "a",
+      "s": 32.434,
+      "e": 32.788,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "sidecar",
+      "s": 32.818,
+      "e": 33.172,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "file",
+      "s": 33.203,
+      "e": 33.557,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "and",
+      "s": 33.588,
+      "e": 33.942,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "as",
+      "s": 33.972,
+      "e": 34.326,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "burned-in",
+      "s": 34.357,
+      "e": 34.711,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "karaoke",
+      "s": 34.742,
+      "e": 35.095,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "text.",
+      "s": 35.126,
+      "e": 35.48,
+      "scene": "captions",
+      "emphasis": false
+    },
+    {
+      "w": "Stage",
+      "s": 35.831,
+      "e": 36.185,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "six",
+      "s": 36.215,
+      "e": 36.569,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "renders",
+      "s": 36.6,
+      "e": 36.954,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "motion",
+      "s": 36.985,
+      "e": 37.338,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "graphics",
+      "s": 37.369,
+      "e": 37.723,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "in",
+      "s": 37.754,
+      "e": 38.108,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "React.",
+      "s": 38.138,
+      "e": 38.492,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "Every",
+      "s": 38.523,
+      "e": 38.877,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "frame",
+      "s": 38.908,
+      "e": 39.262,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "is",
+      "s": 39.292,
+      "e": 39.646,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "a",
+      "s": 39.677,
+      "e": 40.031,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "pure",
+      "s": 40.062,
+      "e": 40.415,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "function",
+      "s": 40.446,
+      "e": 40.8,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "of",
+      "s": 40.831,
+      "e": 41.185,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "the",
+      "s": 41.215,
+      "e": 41.569,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "frame",
+      "s": 41.6,
+      "e": 41.954,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "number.",
+      "s": 41.985,
+      "e": 42.338,
+      "scene": "composition",
+      "emphasis": false
+    },
+    {
+      "w": "Stage",
+      "s": 42.689,
+      "e": 43.043,
+      "scene": "render",
+      "emphasis": false
+    },
+    {
+      "w": "seven",
+      "s": 43.074,
+      "e": 43.428,
+      "scene": "render",
+      "emphasis": false
+    },
+    {
+      "w": "is",
+      "s": 43.458,
+      "e": 43.812,
+      "scene": "render",
+      "emphasis": false
+    },
+    {
+      "w": "one",
+      "s": 43.843,
+      "e": 44.197,
+      "scene": "render",
+      "emphasis": false
+    },
+    {
+      "w": "command.",
+      "s": 44.228,
+      "e": 44.582,
+      "scene": "render",
+      "emphasis": false
+    },
+    {
+      "w": "Remotion",
+      "s": 44.612,
+      "e": 44.966,
+      "scene": "render",
+      "emphasis": false
+    },
+    {
+      "w": "renders",
+      "s": 44.997,
+      "e": 45.351,
+      "scene": "render",
+      "emphasis": false
+    },
+    {
+      "w": "H.264",
+      "s": 45.382,
+      "e": 45.735,
+      "scene": "render",
+      "emphasis": false
+    },
+    {
+      "w": "straight",
+      "s": 45.766,
+      "e": 46.12,
+      "scene": "render",
+      "emphasis": false
+    },
+    {
+      "w": "from",
+      "s": 46.151,
+      "e": 46.505,
+      "scene": "render",
+      "emphasis": false
+    },
+    {
+      "w": "your",
+      "s": 46.535,
+      "e": 46.889,
+      "scene": "render",
+      "emphasis": false
+    },
+    {
+      "w": "terminal.",
+      "s": 46.92,
+      "e": 47.274,
+      "scene": "render",
+      "emphasis": false
+    },
+    {
+      "w": "Stage",
+      "s": 47.625,
+      "e": 47.978,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "eight",
+      "s": 48.009,
+      "e": 48.363,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "checks",
+      "s": 48.394,
+      "e": 48.748,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "loudness,",
+      "s": 48.778,
+      "e": 49.132,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "black",
+      "s": 49.163,
+      "e": 49.517,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "frames,",
+      "s": 49.548,
+      "e": 49.902,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "and",
+      "s": 49.932,
+      "e": 50.286,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "captions,",
+      "s": 50.317,
+      "e": 50.671,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "then",
+      "s": 50.702,
+      "e": 51.055,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "writes",
+      "s": 51.086,
+      "e": 51.44,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "your",
+      "s": 51.471,
+      "e": 51.825,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "title",
+      "s": 51.855,
+      "e": 52.209,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "and",
+      "s": 52.24,
+      "e": 52.594,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "thumbnail.",
+      "s": 52.625,
+      "e": 52.978,
+      "scene": "qa-outro",
+      "emphasis": false
+    },
+    {
+      "w": "Clone",
+      "s": 53.329,
+      "e": 53.683,
+      "scene": "outro",
+      "emphasis": false
+    },
+    {
+      "w": "the",
+      "s": 53.714,
+      "e": 54.068,
+      "scene": "outro",
+      "emphasis": false
+    },
+    {
+      "w": "repo",
+      "s": 54.098,
+      "e": 54.452,
+      "scene": "outro",
+      "emphasis": false
+    },
+    {
+      "w": "and",
+      "s": 54.483,
+      "e": 54.837,
+      "scene": "outro",
+      "emphasis": false
+    },
+    {
+      "w": "render",
+      "s": 54.868,
+      "e": 55.222,
+      "scene": "outro",
+      "emphasis": false
+    },
+    {
+      "w": "tonight.",
+      "s": 55.252,
+      "e": 55.606,
+      "scene": "outro",
+      "emphasis": false
+    }
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "from": 0,
+      "durationInFrames": 217,
+      "narration": "You can ship a polished video without ever opening a timeline. Here is the whole pipeline, in code.",
+      "onScreen": "No timeline. Just code.",
+      "visual": "kinetic-title",
+      "asset": null,
+      "emphasis": [
+        "polished",
+        "code"
+      ],
+      "transition": "fade",
+      "items": null
+    },
+    {
+      "id": "brief-script",
+      "from": 217,
+      "durationInFrames": 252,
+      "narration": "Stage one is the brief. Stage two turns it into a script: scenes, narration, and on-screen text in one JSON file.",
+      "onScreen": "1 Brief \u00b7 2 Script",
+      "visual": "stage-list",
+      "asset": null,
+      "emphasis": [],
+      "transition": "slide",
+      "items": [
+        "Brief: who, what, how long",
+        "Script: scenes + narration",
+        "One JSON source of truth"
+      ]
+    },
+    {
+      "id": "voiceover",
+      "from": 469,
+      "durationInFrames": 183,
+      "narration": "Stage three generates the voiceover for free, and records a timestamp for every single word.",
+      "onScreen": "3 Voiceover, timed",
+      "visual": "code-typing",
+      "asset": null,
+      "emphasis": [],
+      "transition": "fade",
+      "items": [
+        "$ python3 scripts/tts.py \\",
+        "    --script script.json \\",
+        "    --out public/audio/voiceover.wav \\",
+        "    --words words.json",
+        "",
+        "# 148 words -> 148 timestamps"
+      ]
+    },
+    {
+      "id": "assets",
+      "from": 652,
+      "durationInFrames": 229,
+      "narration": "Stage four pulls images and music, or falls back to gradients, so a missing key never blocks the render.",
+      "onScreen": "4 Assets, with fallbacks",
+      "visual": "stage-list",
+      "asset": null,
+      "emphasis": [],
+      "transition": "slide",
+      "items": [
+        "Stock photo or video",
+        "Generated gradient",
+        "Royalty-free music bed"
+      ]
+    },
+    {
+      "id": "captions",
+      "from": 881,
+      "durationInFrames": 194,
+      "narration": "Stage five builds captions from those timings, as a sidecar file and as burned-in karaoke text.",
+      "onScreen": "5 Captions, two ways",
+      "visual": "quote-card",
+      "asset": null,
+      "emphasis": [],
+      "transition": "fade",
+      "items": [
+        "Burned in, above the platform UI"
+      ]
+    },
+    {
+      "id": "composition",
+      "from": 1075,
+      "durationInFrames": 206,
+      "narration": "Stage six renders motion graphics in React. Every frame is a pure function of the frame number.",
+      "onScreen": "6 Composition in React",
+      "visual": "stage-list",
+      "asset": null,
+      "emphasis": [],
+      "transition": "slide",
+      "items": [
+        "Remotion components",
+        "Deterministic frames",
+        "Props drive everything"
+      ]
+    },
+    {
+      "id": "render",
+      "from": 1281,
+      "durationInFrames": 148,
+      "narration": "Stage seven is one command. Remotion renders H.264 straight from your terminal.",
+      "onScreen": "7 One command",
+      "visual": "code-typing",
+      "asset": null,
+      "emphasis": [],
+      "transition": "fade",
+      "items": [
+        "$ npx remotion render src/index.ts \\",
+        "    MainVideo out/video.mp4 \\",
+        "    --props=props.json",
+        "",
+        "# done in 92 seconds"
+      ]
+    },
+    {
+      "id": "qa-outro",
+      "from": 1429,
+      "durationInFrames": 171,
+      "narration": "Stage eight checks loudness, black frames, and captions, then writes your title and thumbnail.",
+      "onScreen": "8 QA before you ship",
+      "visual": "stat-counter",
+      "asset": null,
+      "emphasis": [],
+      "transition": "fade",
+      "items": null
+    },
+    {
+      "id": "outro",
+      "from": 1600,
+      "durationInFrames": 115,
+      "narration": "Clone the repo and render tonight.",
+      "onScreen": "Render your first video",
+      "visual": "logo-outro",
+      "asset": null,
+      "emphasis": [],
+      "transition": "fade",
+      "items": null
+    }
+  ]
+}

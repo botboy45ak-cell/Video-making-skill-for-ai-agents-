@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "title": "Ship a video without a timeline",
+    "language": "en",
+    "voice": "en-US-AndrewNeural",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "music": null,
+    "brand": {
+      "primary": "#6366F1",
+      "accent": "#22D3EE",
+      "bg": "#0B1020",
+      "text": "#F8FAFC"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "narration": "You can ship a polished video without ever opening a timeline. Here is the whole pipeline, in code.",
+      "on_screen": "No timeline. Just code.",
+      "visual": "kinetic-title",
+      "emphasis": [
+        "polished",
+        "code"
+      ],
+      "transition": "fade"
+    },
+    {
+      "id": "brief-script",
+      "narration": "Stage one is the brief. Stage two turns it into a script: scenes, narration, and on-screen text in one JSON file.",
+      "on_screen": "1 Brief · 2 Script",
+      "visual": "stage-list",
+      "items": [
+        "Brief: who, what, how long",
+        "Script: scenes + narration",
+        "One JSON source of truth"
+      ],
+      "transition": "slide"
+    },
+    {
+      "id": "voiceover",
+      "narration": "Stage three generates the voiceover for free, and records a timestamp for every single word.",
+      "on_screen": "3 Voiceover, timed",
+      "visual": "code-typing",
+      "items": [
+        "$ python3 scripts/tts.py \\",
+        "    --script script.json \\",
+        "    --out public/audio/voiceover.wav \\",
+        "    --words words.json",
+        "",
+        "# 148 words -> 148 timestamps"
+      ],
+      "transition": "fade"
+    },
+    {
+      "id": "assets",
+      "narration": "Stage four pulls images and music, or falls back to gradients, so a missing key never blocks the render.",
+      "on_screen": "4 Assets, with fallbacks",
+      "visual": "stage-list",
+      "items": [
+        "Stock photo or video",
+        "Generated gradient",
+        "Royalty-free music bed"
+      ],
+      "transition": "slide"
+    },
+    {
+      "id": "captions",
+      "narration": "Stage five builds captions from those timings, as a sidecar file and as burned-in karaoke text.",
+      "on_screen": "5 Captions, two ways",
+      "visual": "quote-card",
+      "transition": "fade",
+      "items": [
+        "Burned in, above the platform UI"
+      ]
+    },
+    {
+      "id": "composition",
+      "narration": "Stage six renders motion graphics in React. Every frame is a pure function of the frame number.",
+      "on_screen": "6 Composition in React",
+      "visual": "stage-list",
+      "items": [
+        "Remotion components",
+        "Deterministic frames",
+        "Props drive everything"
+      ],
+      "transition": "slide"
+    },
+    {
+      "id": "render",
+      "narration": "Stage seven is one command. Remotion renders H.264 straight from your terminal.",
+      "on_screen": "7 One command",
+      "visual": "code-typing",
+      "items": [
+        "$ npx remotion render src/index.ts \\",
+        "    MainVideo out/video.mp4 \\",
+        "    --props=props.json",
+        "",
+        "# done in 92 seconds"
+      ],
+      "transition": "fade"
+    },
+    {
+      "id": "qa-outro",
+      "narration": "Stage eight checks loudness, black frames, and captions, then writes your title and thumbnail.",
+      "on_screen": "8 QA before you ship",
+      "visual": "stat-counter",
+      "transition": "fade"
+    },
+    {
+      "id": "outro",
+      "narration": "Clone the repo and render tonight.",
+      "on_screen": "Render your first video",
+      "visual": "logo-outro",
+      "transition": "fade"
+    }
+  ]
+}

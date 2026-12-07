@@ -1,0 +1,25 @@
+{
+  "name": "remotion-video-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Code-first video starter driven by script.json / props.json",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts MainVideo out/video.mp4 --props=props.json",
+    "render:preview": "remotion render src/index.ts MainVideo out/preview.mp4 --props=props.json --scale=0.5",
+    "still": "remotion still src/index.ts Thumbnail out/thumbnail.png --props=props.json --frame=0",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.1.0",
+    "@fontsource/jetbrains-mono": "5.1.0",
+    "@remotion/cli": "4.0.548",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.6.3"
+  }
+}

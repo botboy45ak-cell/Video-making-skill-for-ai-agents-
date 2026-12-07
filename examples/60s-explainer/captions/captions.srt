@@ -1,0 +1,95 @@
+1
+00:00:00,000 --> 00:00:03,046
+You can ship a polished video without ever
+
+2
+00:00:03,077 --> 00:00:06,123
+opening a timeline. Here is the whole pipeline,
+
+3
+00:00:06,154 --> 00:00:06,954
+in code.
+
+4
+00:00:07,243 --> 00:00:10,289
+Stage one is the brief. Stage two turns
+
+5
+00:00:10,320 --> 00:00:12,597
+it into a script: scenes, narration,
+
+6
+00:00:12,628 --> 00:00:15,289
+and on-screen text in one JSON file.
+
+7
+00:00:15,640 --> 00:00:17,917
+Stage three generates the voiceover for
+
+8
+00:00:17,948 --> 00:00:20,609
+free, and records a timestamp for every
+
+9
+00:00:20,640 --> 00:00:21,440
+single word.
+
+10
+00:00:21,729 --> 00:00:24,006
+Stage four pulls images and music,
+
+11
+00:00:24,037 --> 00:00:25,929
+or falls back to gradients,
+
+12
+00:00:25,960 --> 00:00:29,006
+so a missing key never blocks the render.
+
+13
+00:00:29,357 --> 00:00:32,018
+Stage five builds captions from those timings,
+
+14
+00:00:32,049 --> 00:00:35,095
+as a sidecar file and as burned-in karaoke
+
+15
+00:00:35,126 --> 00:00:35,926
+text.
+
+16
+00:00:35,831 --> 00:00:38,492
+Stage six renders motion graphics in React.
+
+17
+00:00:38,523 --> 00:00:41,954
+Every frame is a pure function of the frame
+
+18
+00:00:41,985 --> 00:00:42,785
+number.
+
+19
+00:00:42,689 --> 00:00:45,351
+Stage seven is one command. Remotion renders
+
+20
+00:00:45,382 --> 00:00:47,274
+H.264 straight from your terminal.
+
+21
+00:00:47,625 --> 00:00:49,132
+Stage eight checks loudness,
+
+22
+00:00:49,163 --> 00:00:50,671
+black frames, and captions,
+
+23
+00:00:50,702 --> 00:00:52,978
+then writes your title and thumbnail.
+
+24
+00:00:53,329 --> 00:00:55,606
+Clone the repo and render tonight.

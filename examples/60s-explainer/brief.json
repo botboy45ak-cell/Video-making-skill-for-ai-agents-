@@ -1,0 +1,29 @@
+{
+  "title": "Ship a video without a timeline",
+  "goal": "Explain the 8-stage code-first video pipeline to developers using AI coding agents",
+  "audience": "Developers and technical founders",
+  "platform": "youtube",
+  "aspect": "16:9",
+  "target_seconds": 60,
+  "tone": "confident, clear, no hype",
+  "language": "en",
+  "voice": "en-US-AndrewNeural",
+  "music": null,
+  "brand": {
+    "primary": "#6366F1",
+    "accent": "#22D3EE",
+    "bg": "#0B1020",
+    "text": "#F8FAFC"
+  },
+  "must_include": [
+    "eight stages",
+    "one render command",
+    "QA step"
+  ],
+  "must_avoid": [
+    "unverified benchmarks",
+    "hype words"
+  ],
+  "cta": "Clone the repo and render tonight",
+  "thumbnailText": "Ship video, not timelines"
+}

@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# builds & renders (reproducible from code)
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# remotion
+.remotion/
+.tts-tmp/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# env & secrets — never commit keys
+.env
+.env.*
+!.env.example
+
+# os
+.DS_Store
+Thumbs.db
+
+# scratch
+*.log
+.cache/
