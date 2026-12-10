@@ -1,9 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import "@fontsource/cormorant-garamond/400.css";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/cormorant-garamond/400-italic.css";
+import "@fontsource/cormorant-garamond/500-italic.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { CartProvider } from "@/components/CartProvider";
-import { CartBadge } from "@/components/CartBadge";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: { default: SITE.name, template: `%s · ${SITE.name}` },
@@ -11,28 +20,40 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#2a1d12", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#17110d", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
         <CartProvider>
-          <header className="site">
-            <div className="container">
-              <Link href="/" className="brand">🍛 {SITE.name}</Link>
-              <nav>
-                <Link href="/menu">Menu</Link>
-                <Link href="/checkout">Cart <CartBadge /></Link>
-              </nav>
-            </div>
-          </header>
-          <main>{children}</main>
+          <a className="skip" href="#content">Skip to content</a>
+          <SiteHeader />
+          <main id="content">{children}</main>
           <footer className="site">
             <div className="container">
-              <div>{SITE.name} · {SITE.city} · {SITE.phone} · {SITE.hours}</div>
-              <div style={{ marginTop: 8 }}>
-                <Link href="/privacy">Privacy</Link> · <Link href="/terms">Terms</Link> · <Link href="/admin">Staff login</Link>
+              <div className="foot-grid">
+                <div>
+                  <div className="logo">Spice<span style={{ color: "var(--gold)" }}> Garden</span></div>
+                  <p style={{ marginTop: 14, maxWidth: 360 }}>{SITE.tagline}. Dine in, take away, or order online for delivery across {SITE.city.split(",")[0]}.</p>
+                </div>
+                <div>
+                  <h4>Explore</h4>
+                  <Link href="/menu">Menu</Link>
+                  <Link href="/checkout">Cart &amp; checkout</Link>
+                  <Link href="/#story">Our story</Link>
+                </div>
+                <div>
+                  <h4>Visit</h4>
+                  <span style={{ display: "block", padding: "3px 0" }}>{SITE.city}</span>
+                  <span style={{ display: "block", padding: "3px 0" }}>{SITE.hours}</span>
+                  <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a>
+                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                </div>
+              </div>
+              <div className="foot-bottom">
+                <span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span>
+                <span><Link href="/privacy" style={{ display: "inline", padding: 0 }}>Privacy</Link> · <Link href="/terms" style={{ display: "inline", padding: 0 }}>Terms</Link> · <Link href="/admin" style={{ display: "inline", padding: 0 }}>Staff login</Link></span>
               </div>
             </div>
           </footer>

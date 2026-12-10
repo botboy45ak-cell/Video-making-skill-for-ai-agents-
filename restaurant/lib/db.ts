@@ -16,6 +16,7 @@ export type MenuItem = {
   vegetarian: boolean;
   available: boolean;
   emoji: string;
+  image?: string; // path under /public/images (optional; a placeholder is shown if missing)
 };
 
 export type OrderStatus = "placed" | "preparing" | "out_for_delivery" | "delivered" | "cancelled";
@@ -52,6 +53,10 @@ async function load(): Promise<DbShape> {
   if (cache) return cache;
   try {
     cache = JSON.parse(await readFile(DB_PATH, "utf8")) as DbShape;
+    // Older databases were created before dish photos existed: fill in missing images from the seed.
+    for (const item of cache.menu) {
+      if (!item.image) item.image = SEED_MENU.find((s) => s.id === item.id)?.image;
+    }
   } catch {
     cache = { menu: structuredClone(SEED_MENU), orders: [] };
     await save(cache);
