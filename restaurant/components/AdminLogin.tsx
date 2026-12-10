@@ -21,8 +21,14 @@ export function AdminLogin() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        // Full page load so the browser sends the new admin cookie with the next request.
-        window.location.assign("/admin");
+        // Check that the browser really kept the session before opening the dashboard.
+        const check = await fetch("/api/admin/session", { cache: "no-store" });
+        if (check.ok) {
+          window.location.assign("/admin");
+          return;
+        }
+        setError("Login worked, but your browser did not keep the session. Allow cookies for this site in your browser settings (for Chrome: Settings > Privacy > Third-party cookies > Allow), then try again.");
+        setBusy(false);
         return;
       }
       setError(data.error ?? "Login failed. Please try again.");
