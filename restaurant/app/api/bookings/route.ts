@@ -4,7 +4,7 @@ import { createBooking, BookingError } from "@/lib/bookings";
 import { apiError, getClientIp, isSameOrigin, NO_STORE, readJson } from "@/lib/http";
 import { rateLimit } from "@/lib/rate-limit";
 import { env } from "@/lib/env";
-import { getCustomerSession, linkToCustomer } from "@/lib/customer-auth";
+import { getCustomerSessionFromRequest, linkToCustomer } from "@/lib/customer-auth";
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);
@@ -20,7 +20,7 @@ export async function POST(req: Request) {
       { ...parsed.data, guestEmail: parsed.data.guestEmail || undefined },
       ip,
     );
-    const session = await getCustomerSession();
+    const session = await getCustomerSessionFromRequest(req);
     await linkToCustomer("booking", booking.id, session?.sub);
     return NextResponse.json(
       {

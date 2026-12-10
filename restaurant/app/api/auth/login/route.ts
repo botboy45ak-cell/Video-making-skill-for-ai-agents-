@@ -19,7 +19,7 @@ export async function POST(req: Request) {
   if (!customer) return apiError(401, "Incorrect email or password.");
 
   const token = await createCustomerToken(customer.id);
-  const res = NextResponse.json({ ok: true, name: customer.name }, { headers: NO_STORE });
+  const res = NextResponse.json({ ok: true, name: customer.name, token }, { headers: NO_STORE });
   res.cookies.set(CUSTOMER_COOKIE, token, customerCookieOptions(60 * 60 * 24 * 14));
   return res;
 }

@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CartBadge } from "./CartBadge";
 import { SITE } from "@/lib/site";
+import { authHeaders, getToken } from "@/lib/client-session";
 
 // Transparent over the hero on the home page, turns solid when scrolled (or on inner pages).
 export function SiteHeader() {
@@ -20,7 +21,8 @@ export function SiteHeader() {
 
   // Ask the server whether a customer is logged in (the cookie itself is httpOnly and cannot be read here).
   useEffect(() => {
-    fetch("/api/account", { cache: "no-store" }).then((r) => setSignedIn(r.ok)).catch(() => setSignedIn(false));
+    if (!getToken("customer")) return setSignedIn(false);
+    fetch("/api/account", { cache: "no-store", headers: authHeaders("customer") }).then((r) => setSignedIn(r.ok)).catch(() => setSignedIn(false));
   }, [pathname]);
 
   const solid = scrolled || pathname !== "/";

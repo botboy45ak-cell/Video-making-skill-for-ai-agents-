@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { authHeaders, saveToken } from "@/lib/client-session";
 
 export function AdminLogin() {
   const router = useRouter();
@@ -21,13 +22,14 @@ export function AdminLogin() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        // Check that the browser really kept the session before opening the dashboard.
-        const check = await fetch("/api/admin/session", { cache: "no-store" });
+        // Keep the login token in this tab (works inside the Arena preview, where cookies are blocked).
+        saveToken("admin", data.token);
+        const check = await fetch("/api/admin/session", { cache: "no-store", headers: authHeaders("admin") });
         if (check.ok) {
-          window.location.assign("/admin");
+          router.replace("/admin");
           return;
         }
-        setError("Login worked, but your browser did not keep the session. Allow cookies for this site in your browser settings (for Chrome: Settings > Privacy > Third-party cookies > Allow), then try again.");
+        setError("Login worked, but the session could not be confirmed. Please try again.");
         setBusy(false);
         return;
       }

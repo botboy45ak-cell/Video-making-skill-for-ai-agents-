@@ -1,5 +1,6 @@
 import { sessionCookieOptions } from "./cookie-options";
 import { cookies } from "next/headers";
+import { tokenFromRequest } from "./session-token";
 import { SignJWT, jwtVerify } from "jose";
 import { env, requireSessionSecret } from "./env";
 import { rateLimit } from "./rate-limit";
@@ -37,6 +38,10 @@ export async function verifyAdminToken(token: string | undefined): Promise<Admin
 export async function getAdminSession(): Promise<AdminSession | null> {
   const store = await cookies();
   return verifyAdminToken(store.get(ADMIN_COOKIE)?.value);
+}
+
+export async function getAdminSessionFromRequest(req: Request): Promise<AdminSession | null> {
+  return verifyAdminToken(await tokenFromRequest(req, ADMIN_COOKIE));
 }
 
 export function adminCookieOptions(maxAgeSeconds: number) {

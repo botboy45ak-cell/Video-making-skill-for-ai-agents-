@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAdminSession, type AdminSession } from "./auth";
+import { getAdminSessionFromRequest, type AdminSession } from "./auth";
 import { audit } from "./audit";
 import { apiError, getClientIp, isSameOrigin } from "./http";
 
@@ -7,7 +7,7 @@ import { apiError, getClientIp, isSameOrigin } from "./http";
 // (Middleware redirects are only a convenience; they can be bypassed, so we check here too.)
 export async function requireAdmin(req: Request): Promise<{ session: AdminSession; ip: string } | NextResponse> {
   const ip = getClientIp(req);
-  const session = await getAdminSession();
+  const session = await getAdminSessionFromRequest(req);
   if (!session) {
     await audit("admin.unauthorized", { ip, path: new URL(req.url).pathname });
     return apiError(401, "Please log in.");

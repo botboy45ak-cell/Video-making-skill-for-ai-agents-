@@ -1,8 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { emailOk, nameOk, phoneOk } from "@/lib/client-validate";
+import { getToken, saveToken } from "@/lib/client-session";
 
 export function AuthForm({ next }: { next: string }) {
   const router = useRouter();
@@ -21,6 +22,11 @@ export function AuthForm({ next }: { next: string }) {
   }
   const ready = missing.length === 0 && !busy;
 
+  // Already logged in on this tab: go straight to where they were going.
+  useEffect(() => {
+    if (getToken("customer")) router.replace(next.startsWith("/") && !next.startsWith("//") ? next : "/account");
+  }, [next, router]);
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (missing.length) return setError(`Please complete: ${missing[0]}.`);
@@ -36,7 +42,8 @@ export function AuthForm({ next }: { next: string }) {
         setBusy(false);
         return;
       }
-      router.push(next.startsWith("/") && !next.startsWith("//") ? next : "/account");
+      saveToken("customer", data.token);
+      router.replace(next.startsWith("/") && !next.startsWith("//") ? next : "/account");
       router.refresh();
     } catch {
       setError("Network error. Please try again.");

@@ -23,13 +23,6 @@ export function proxy(req: NextRequest) {
     }
   }
 
-  if (pathname.startsWith("/admin") && !pathname.startsWith("/admin/login")) {
-    if (!req.cookies.get("admin_session")) {
-      const url = req.nextUrl.clone();
-      url.pathname = "/admin/login";
-      return NextResponse.redirect(url);
-    }
-  }
 
   return NextResponse.next();
 }

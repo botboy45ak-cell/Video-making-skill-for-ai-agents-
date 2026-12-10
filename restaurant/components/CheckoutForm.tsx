@@ -6,6 +6,7 @@ import { useCart } from "./CartProvider";
 import { Money } from "./Money";
 import { SITE, formatMoney } from "@/lib/site";
 import { checkoutMissing } from "@/lib/client-validate";
+import { authHeaders } from "@/lib/client-session";
 
 type MenuLite = { id: string; name: string; pricePaise: number; available: boolean };
 type Created = {
@@ -38,7 +39,7 @@ export function CheckoutForm() {
     // Menu prices here are for DISPLAY only. The server recalculates the real total.
     fetch("/api/menu").then((r) => r.json()).then((d) => setMenu(d.menu ?? [])).catch(() => setError("Could not load the menu. Refresh the page."));
     // Logged-in customers get their details filled in, but can still edit them.
-    fetch("/api/account", { cache: "no-store" }).then(async (r) => {
+    fetch("/api/account", { cache: "no-store", headers: authHeaders("customer") }).then(async (r) => {
       if (!r.ok) return;
       const d = await r.json();
       setLoggedIn(true);
@@ -109,7 +110,7 @@ export function CheckoutForm() {
     try {
       const res = await fetch("/api/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders("customer") },
         body: JSON.stringify({ items: lines, ...form, paymentMethod: method }),
       });
       const data = await res.json();

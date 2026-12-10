@@ -1,5 +1,6 @@
 import { sessionCookieOptions } from "./cookie-options";
 import { cookies } from "next/headers";
+import { tokenFromRequest } from "./session-token";
 import { SignJWT, jwtVerify } from "jose";
 import { requireSessionSecret, env } from "./env";
 import { hashPassword, verifyPassword } from "./password";
@@ -31,6 +32,10 @@ export async function verifyCustomerToken(token: string | undefined): Promise<Cu
   } catch {
     return null;
   }
+}
+
+export async function getCustomerSessionFromRequest(req: Request): Promise<CustomerSession | null> {
+  return verifyCustomerToken(await tokenFromRequest(req, CUSTOMER_COOKIE));
 }
 
 export async function getCustomerSession(): Promise<CustomerSession | null> {

@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   }
 
   const token = await createAdminToken(parsed.data.username);
-  const res = NextResponse.json({ ok: true }, { headers: NO_STORE });
+  const res = NextResponse.json({ ok: true, token }, { headers: NO_STORE });
   res.cookies.set(ADMIN_COOKIE, token, adminCookieOptions(60 * 60 * 2));
   return res;
 }

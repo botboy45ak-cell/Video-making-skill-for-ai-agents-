@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import type { Booking, MenuItem, Order, Room, RoomType } from "@/lib/db";
 import { MENU_CATEGORIES } from "@/lib/menu-seed";
 import { formatMoney } from "@/lib/site";
+import { authHeaders, clearToken } from "@/lib/client-session";
 
 const NEXT: Record<string, { to: string; label: string }[]> = {
   placed: [{ to: "preparing", label: "Start preparing" }, { to: "cancelled", label: "Cancel" }],
@@ -53,7 +54,7 @@ export function AdminDashboard(props: {
 
   async function call(url: string, method: string, body?: unknown, ok = "Saved.") {
     setMsg(null);
-    const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const res = await fetch(url, { method, headers: { "Content-Type": "application/json", ...authHeaders("admin") }, body: body ? JSON.stringify(body) : undefined });
     const data = await res.json().catch(() => ({}));
     if (res.status === 401) {
       router.replace("/admin/login");
@@ -69,6 +70,7 @@ export function AdminDashboard(props: {
   }
 
   async function logout() {
+    clearToken("admin");
     await fetch("/api/admin/logout", { method: "POST" });
     router.replace("/admin/login");
     router.refresh();

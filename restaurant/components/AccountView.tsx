@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Money } from "./Money";
 import { formatMoney } from "@/lib/site";
+import { authHeaders, clearToken, getToken } from "@/lib/client-session";
 import { orderSteps, bookingSteps } from "@/lib/progress";
 
 type Data = {
@@ -21,14 +22,19 @@ export function AccountView() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("/api/account", { cache: "no-store" }).then(async (r) => {
-      if (r.status === 401) return router.replace("/login?next=/account");
+    if (!getToken("customer")) return void router.replace("/login?next=/account");
+    fetch("/api/account", { cache: "no-store", headers: authHeaders("customer") }).then(async (r) => {
+      if (r.status === 401) {
+        clearToken("customer");
+        return router.replace("/login?next=/account");
+      }
       if (!r.ok) return setError("Could not load your account. Refresh the page.");
       setData(await r.json());
     }).catch(() => setError("Network error. Refresh the page."));
   }, [router]);
 
   async function logout() {
+    clearToken("customer");
     await fetch("/api/auth/logout", { method: "POST" });
     router.push("/");
     router.refresh();

@@ -25,7 +25,7 @@ export async function POST(req: Request) {
   try {
     const customer = await registerCustomer(parsed.data, ip);
     const token = await createCustomerToken(customer.id);
-    const res = NextResponse.json({ ok: true, name: customer.name }, { status: 201, headers: NO_STORE });
+    const res = NextResponse.json({ ok: true, name: customer.name, token }, { status: 201, headers: NO_STORE });
     res.cookies.set(CUSTOMER_COOKIE, token, customerCookieOptions(60 * 60 * 24 * 14));
     return res;
   } catch (err) {

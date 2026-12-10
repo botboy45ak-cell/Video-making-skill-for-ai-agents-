@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { SITE } from "@/lib/site";
 import { bookingMissing } from "@/lib/client-validate";
+import { authHeaders } from "@/lib/client-session";
 
 type Created = {
   bookingId: string;
@@ -74,7 +75,7 @@ export function BookingForm({ roomTypeId, checkIn, checkOut, guests, maxGuests }
     try {
       const res = await fetch("/api/bookings", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", ...authHeaders("customer") },
         body: JSON.stringify({ roomTypeId, checkIn, checkOut, ...form, guests: Number(form.guests), paymentMethod: method }),
       });
       const data = await res.json();
