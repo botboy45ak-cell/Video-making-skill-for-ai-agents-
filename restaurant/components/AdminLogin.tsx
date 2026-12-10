@@ -13,19 +13,23 @@ export function AdminLogin() {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const res = await fetch("/api/admin/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, password }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (res.ok) {
-      router.replace("/admin");
-      router.refresh();
-    } else {
-      setError(data.error ?? "Login failed.");
-      setBusy(false);
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        // Full page load so the browser sends the new admin cookie with the next request.
+        window.location.assign("/admin");
+        return;
+      }
+      setError(data.error ?? "Login failed. Please try again.");
+    } catch {
+      setError("Could not reach the server. Check your connection and try again.");
     }
+    setBusy(false);
   }
 
   return (

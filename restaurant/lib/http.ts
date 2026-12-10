@@ -14,6 +14,12 @@ export function getClientIp(req: Request): string {
 // CSRF protection: a malicious site cannot make the browser send a state-changing
 // request to us with a matching Origin header. We require the Origin to match our site.
 export function isSameOrigin(req: Request): boolean {
+  // Browsers set Sec-Fetch-Site themselves and page scripts cannot change it.
+  // Behind a proxy the Host header may not match the public address, so trust this first.
+  const fetchSite = req.headers.get("sec-fetch-site");
+  if (fetchSite === "same-origin") return true;
+  if (fetchSite === "cross-site" || fetchSite === "same-site") return false;
+
   const origin = req.headers.get("origin");
   if (!origin) {
     // Non-browser tools (curl) send no Origin. Browsers always send it on POST.
