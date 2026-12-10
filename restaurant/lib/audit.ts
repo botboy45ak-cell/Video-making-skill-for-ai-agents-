@@ -17,7 +17,10 @@ export type AuditEvent =
   | "payment.tampered"
   | "webhook.invalid_signature"
   | "rate_limited"
-  | "csrf.blocked";
+  | "csrf.blocked"
+  | "booking.created"
+  | "admin.booking.action"
+  | "admin.room.status";
 
 export async function audit(event: AuditEvent, details: Record<string, string | number | undefined> = {}) {
   const line = JSON.stringify({ time: new Date().toISOString(), event, ...details }) + "\n";

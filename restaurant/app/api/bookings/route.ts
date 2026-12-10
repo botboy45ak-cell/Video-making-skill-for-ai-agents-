@@ -1,0 +1,39 @@
+import { NextResponse } from "next/server";
+import { bookingSchema } from "@/lib/validation";
+import { createBooking, BookingError } from "@/lib/bookings";
+import { apiError, getClientIp, isSameOrigin, NO_STORE, readJson } from "@/lib/http";
+import { rateLimit } from "@/lib/rate-limit";
+import { env } from "@/lib/env";
+
+export async function POST(req: Request) {
+  const ip = getClientIp(req);
+  if (!isSameOrigin(req)) return apiError(403, "Request blocked.");
+  const limit = rateLimit(`booking:${ip}`, 6, 60_000);
+  if (!limit.ok) return apiError(429, "Too many booking attempts. Please wait a minute.", { "Retry-After": String(limit.retryAfterSeconds) });
+
+  const parsed = bookingSchema.safeParse(await readJson(req));
+  if (!parsed.success) return apiError(400, parsed.error.issues[0]?.message ?? "Please check your booking details.");
+
+  try {
+    const { booking, token, gatewayOrderId } = await createBooking(
+      { ...parsed.data, guestEmail: parsed.data.guestEmail || undefined },
+      ip,
+    );
+    return NextResponse.json(
+      {
+        bookingId: booking.id,
+        code: booking.code,
+        trackingToken: token,
+        totalPaise: booking.totalPaise,
+        paymentMethod: booking.paymentMethod,
+        paymentMode: env.paymentMode,
+        gatewayOrderId: gatewayOrderId ?? null,
+        razorpayKeyId: env.paymentMode === "razorpay" ? env.razorpayKeyId : null,
+      },
+      { status: 201, headers: NO_STORE },
+    );
+  } catch (err) {
+    if (err instanceof BookingError) return apiError(409, err.message);
+    return apiError(500, "Could not complete your booking. Please try again.");
+  }
+}

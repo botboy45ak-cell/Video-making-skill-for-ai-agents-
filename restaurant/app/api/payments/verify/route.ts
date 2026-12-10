@@ -4,7 +4,7 @@ import { apiError, getClientIp, NO_STORE, readJson } from "@/lib/http";
 import { env } from "@/lib/env";
 import { audit } from "@/lib/audit";
 import { fetchPaymentFromGateway, verifyRazorpaySignature } from "@/lib/payments";
-import { getOrderForToken, markOrderPaid } from "@/lib/orders";
+import { findPayableForToken, markPayablePaid, isPaid } from "@/lib/payable";
 
 const schema = z
   .object({
@@ -16,24 +16,22 @@ const schema = z
   })
   .strict();
 
-// Called by the browser after Razorpay says "payment successful".
+// Called by the browser after Razorpay says "payment successful" (for orders AND bookings).
 // The browser's word is NOT trusted: we check the signature and the gateway's record.
 export async function POST(req: Request) {
   const ip = getClientIp(req);
   if (env.paymentMode !== "razorpay") return apiError(404, "Not found.");
 
-  const body = await readJson(req);
-  const parsed = schema.safeParse(body);
+  const parsed = schema.safeParse(await readJson(req));
   if (!parsed.success) return apiError(400, "Invalid payment details.");
   const { orderId, token, razorpay_order_id, razorpay_payment_id, razorpay_signature } = parsed.data;
 
-  const order = await getOrderForToken(orderId, token);
-  if (!order) return apiError(404, "Order not found.");
-  if (order.paymentStatus === "paid") return NextResponse.json({ ok: true }, { headers: NO_STORE });
+  const payable = await findPayableForToken(orderId, token);
+  if (!payable) return apiError(404, "Order not found.");
+  if (isPaid(payable)) return NextResponse.json({ ok: true }, { headers: NO_STORE });
 
-  // The gateway order id must match the one WE created for this order. Stops a customer
-  // from paying a cheap order and claiming it covers an expensive one.
-  if (!order.gatewayOrderId || order.gatewayOrderId !== razorpay_order_id) {
+  // The gateway order id must match the one WE created. Stops paying a cheap order to confirm an expensive one.
+  if (!payable.record.gatewayOrderId || payable.record.gatewayOrderId !== razorpay_order_id) {
     await audit("payment.tampered", { ip, orderId });
     return apiError(400, "Payment could not be verified.");
   }
@@ -44,12 +42,12 @@ export async function POST(req: Request) {
 
   const payment = await fetchPaymentFromGateway(razorpay_payment_id);
   const captured = payment && (payment.status === "captured" || payment.status === "authorized");
-  if (!payment || !captured || payment.order_id !== order.gatewayOrderId || payment.amount !== order.totalPaise) {
+  if (!payment || !captured || payment.order_id !== razorpay_order_id || payment.amount !== payable.record.totalPaise) {
     await audit("payment.failed", { ip, orderId });
     return apiError(400, "Payment could not be verified.");
   }
 
-  await markOrderPaid(orderId, razorpay_payment_id);
-  await audit("payment.verified", { ip, orderId, amount: order.totalPaise });
+  await markPayablePaid(payable, razorpay_payment_id);
+  await audit("payment.verified", { ip, orderId, kind: payable.kind, amount: payable.record.totalPaise });
   return NextResponse.json({ ok: true }, { headers: NO_STORE });
 }

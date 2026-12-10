@@ -1,7 +1,8 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { SEED_MENU } from "./menu-seed";
+import { SEED_MENU, MENU_VERSION } from "./menu-seed";
+import { ROOM_TYPES, ROOMS } from "./rooms-seed";
 
 // A small JSON-file database so the demo runs with zero setup.
 // For production, replace this file with Postgres/MySQL (Supabase, Neon, PlanetScale).
@@ -16,7 +17,7 @@ export type MenuItem = {
   vegetarian: boolean;
   available: boolean;
   emoji: string;
-  image?: string; // path under /public/images (optional; a placeholder is shown if missing)
+  image?: string;
 };
 
 export type OrderStatus = "placed" | "preparing" | "out_for_delivery" | "delivered" | "cancelled";
@@ -42,25 +43,104 @@ export type Order = {
   updatedAt: string;
 };
 
-type DbShape = { menu: MenuItem[]; orders: Order[] };
+// ----- Rooms & bookings -----
+export type RoomType = {
+  id: string;
+  name: string;
+  description: string;
+  size: string;
+  capacity: number;
+  pricePaise: number; // per night
+  amenities: string[];
+  image: string;
+};
+
+export type RoomStatus = "ready" | "occupied" | "cleaning" | "maintenance";
+export type Room = { id: string; number: string; roomTypeId: string; status: RoomStatus };
+
+export type BookingStatus = "confirmed" | "checked_in" | "checked_out" | "cancelled";
+export type BookingPaymentStatus = "pending" | "paid" | "due_at_hotel" | "refund_due";
+
+export type Booking = {
+  id: string;
+  code: string; // short human-friendly reference, e.g. SG-7K3Q9P
+  trackingTokenHash: string;
+  roomTypeId: string;
+  roomTypeName: string;
+  assignedRoomId?: string;
+  assignedRoomNumber?: string;
+  guestName: string;
+  guestPhone: string;
+  guestEmail?: string;
+  guests: number;
+  checkIn: string; // YYYY-MM-DD (Indian local date)
+  checkOut: string; // YYYY-MM-DD, exclusive (checkout morning)
+  nights: number;
+  nightlyPaise: number;
+  subtotalPaise: number;
+  taxPaise: number;
+  totalPaise: number;
+  paymentMethod: "online" | "hotel";
+  paymentStatus: BookingPaymentStatus;
+  gatewayOrderId?: string;
+  paymentId?: string;
+  notes?: string;
+  status: BookingStatus;
+  createdAt: string;
+  updatedAt: string;
+};
+
+type DbShape = {
+  menuVersion?: number;
+  menu: MenuItem[];
+  orders: Order[];
+  roomTypes: RoomType[];
+  rooms: Room[];
+  bookings: Booking[];
+};
+
 const DB_PATH = path.join(process.cwd(), "data", "db.json");
 
 let cache: DbShape | null = null;
 // Serialize writes so two requests cannot corrupt the file at the same time.
 let queue: Promise<unknown> = Promise.resolve();
 
+function seedDb(): DbShape {
+  return {
+    menuVersion: MENU_VERSION,
+    menu: structuredClone(SEED_MENU),
+    orders: [],
+    roomTypes: structuredClone(ROOM_TYPES),
+    rooms: structuredClone(ROOMS),
+    bookings: [],
+  };
+}
+
 async function load(): Promise<DbShape> {
   if (cache) return cache;
+  let raw: string | null = null;
   try {
-    cache = JSON.parse(await readFile(DB_PATH, "utf8")) as DbShape;
-    // Older databases were created before dish photos existed: fill in missing images from the seed.
-    for (const item of cache.menu) {
-      if (!item.image) item.image = SEED_MENU.find((s) => s.id === item.id)?.image;
-    }
+    raw = await readFile(DB_PATH, "utf8");
   } catch {
-    cache = { menu: structuredClone(SEED_MENU), orders: [] };
-    await save(cache);
+    raw = null; // no file yet: first run
   }
+  if (raw === null) {
+    cache = seedDb();
+    await save(cache);
+    return cache;
+  }
+  // If the file is corrupt, fail loudly instead of silently replacing (and losing) the data.
+  const db = JSON.parse(raw) as DbShape;
+  // Upgrade older databases in place (keeps orders and bookings).
+  if (!db.roomTypes) db.roomTypes = structuredClone(ROOM_TYPES);
+  if (!db.rooms) db.rooms = structuredClone(ROOMS);
+  if (!db.bookings) db.bookings = [];
+  if (db.menuVersion !== MENU_VERSION) {
+    db.menu = structuredClone(SEED_MENU);
+    db.menuVersion = MENU_VERSION;
+  }
+  cache = db;
+  await save(cache);
   return cache;
 }
 
@@ -71,7 +151,7 @@ async function save(db: DbShape) {
   await rename(tmp, DB_PATH); // atomic replace: a crash never leaves a half-written file
 }
 
-// Run a read-modify-write operation one at a time.
+// Run a read-modify-write operation one at a time, so two bookings can never grab the same room.
 export function transact<T>(fn: (db: DbShape) => T | Promise<T>): Promise<T> {
   const run = queue.then(async () => {
     const db = await load();

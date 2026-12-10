@@ -32,6 +32,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="content">{children}</main>
           <footer className="site">
             <div className="container">
+              <div className="visit-strip" aria-label="Visit and contact">
+                <div><span>Hours</span>{SITE.hours}</div>
+                <div><span>Location</span>{SITE.city}</div>
+                <div><span>Call</span><a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a></div>
+                <div><span>Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+              </div>
               <div className="foot-grid">
                 <div>
                   <div className="logo">Spice<span style={{ color: "var(--gold)" }}> Garden</span></div>
@@ -44,11 +50,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <Link href="/#story">Our story</Link>
                 </div>
                 <div>
-                  <h4>Visit</h4>
-                  <span style={{ display: "block", padding: "3px 0" }}>{SITE.city}</span>
-                  <span style={{ display: "block", padding: "3px 0" }}>{SITE.hours}</span>
-                  <a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a>
-                  <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+                  <h4>Stay</h4>
+                  <Link href="/rooms">Rooms &amp; suites</Link>
+                  <Link href="/rooms">Check availability</Link>
                 </div>
               </div>
               <div className="foot-bottom">

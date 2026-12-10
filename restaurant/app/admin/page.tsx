@@ -12,14 +12,17 @@ export default async function AdminPage() {
   const session = await getAdminSession();
   if (!session) redirect("/admin/login");
 
-  const [orders, menu] = await Promise.all([
-    read((db) => [...db.orders].sort((a, b) => b.createdAt.localeCompare(a.createdAt))),
-    read((db) => db.menu),
-  ]);
+  const data = await read((db) => ({
+    orders: [...db.orders].sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    menu: db.menu,
+    bookings: [...db.bookings].sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+    rooms: db.rooms,
+    roomTypes: db.roomTypes,
+  }));
   return (
     <section style={{ paddingTop: 24 }}>
       <div className="container">
-        <AdminDashboard orders={orders} menu={menu} user={session.sub} />
+        <AdminDashboard {...data} user={session.sub} />
       </div>
     </section>
   );

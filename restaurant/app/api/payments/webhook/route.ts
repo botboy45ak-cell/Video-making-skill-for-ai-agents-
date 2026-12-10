@@ -2,12 +2,10 @@ import { NextResponse } from "next/server";
 import { apiError, getClientIp } from "@/lib/http";
 import { audit } from "@/lib/audit";
 import { fetchPaymentFromGateway, verifyWebhookSignature } from "@/lib/payments";
-import { read } from "@/lib/db";
-import { markOrderPaid } from "@/lib/orders";
+import { findByGatewayOrderId, markPayablePaid, isPaid } from "@/lib/payable";
 import { env } from "@/lib/env";
 
 // Razorpay calls this server-to-server, even if the customer closes the browser.
-// This is the most reliable way to learn that money was received.
 export async function POST(req: Request) {
   const ip = getClientIp(req);
   if (env.paymentMode !== "razorpay") return apiError(404, "Not found.");
@@ -30,15 +28,14 @@ export async function POST(req: Request) {
   if (event.event === "payment.captured") {
     const entity = event.payload?.payment?.entity;
     if (entity) {
-      const order = await read((db) => db.orders.find((o) => o.gatewayOrderId === entity.order_id) ?? null);
+      const payable = await findByGatewayOrderId(entity.order_id);
       // Double-check the amount with the gateway before trusting the webhook.
       const verified = await fetchPaymentFromGateway(entity.id);
-      if (order && verified?.status === "captured" && verified.amount === order.totalPaise) {
-        await markOrderPaid(order.id, entity.id);
-        await audit("payment.verified", { ip, orderId: order.id, source: "webhook" });
+      if (payable && !isPaid(payable) && verified?.status === "captured" && verified.amount === payable.record.totalPaise) {
+        await markPayablePaid(payable, entity.id);
+        await audit("payment.verified", { ip, orderId: payable.record.id, kind: payable.kind, source: "webhook" });
       }
     }
   }
-  // Always answer 200 quickly for events we handled or ignored, so Razorpay does not keep retrying.
   return NextResponse.json({ received: true });
 }

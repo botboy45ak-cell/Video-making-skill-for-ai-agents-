@@ -1,68 +1,89 @@
 import Link from "next/link";
 import { read, type MenuItem } from "@/lib/db";
-import { SITE, formatMoney } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import { DishCard } from "@/components/DishCard";
+import { BookingBar } from "@/components/BookingBar";
+import { formatMoney } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 const SIGNATURE_IDS = ["m-litti", "m-butter-chicken", "m-biryani"];
 
 export default async function Home() {
-  const menu = await read((db) => db.menu as MenuItem[]);
+  const { menu, roomTypes } = await read((db) => ({ menu: db.menu as MenuItem[], roomTypes: db.roomTypes }));
   const signature = SIGNATURE_IDS.map((id) => menu.find((m) => m.id === id)).filter((m): m is MenuItem => Boolean(m));
 
   return (
     <>
-      {/* HERO */}
+      {/* 01 · HERO */}
       <section className="hero" aria-label="Welcome">
         <img className="hero-img" src="/images/hero.jpg" alt="A table set with butter chicken, biryani, naan and fresh salad" />
-        <div className="container">
+        <div className="container hero-inner">
           <div className="hero-content">
-            <span className="eyebrow">{SITE.city} · Authentic Bihari &amp; North Indian</span>
+            <span className="eyebrow">{SITE.city} · Restaurant &amp; Hotel</span>
             <h1>Recipes passed down, <em>served fresh</em> every day.</h1>
-            <p className="lead">{SITE.tagline}. Slow-cooked curries, clay-oven breads and the Bihari dishes our family has cooked for generations.</p>
+            <p className="lead">{SITE.tagline}. Dine with us, order online, or stay the night in one of our rooms and suites.</p>
             <div className="btn-row">
               <Link className="btn" href="/menu">Order online</Link>
-              <Link className="btn secondary" href="/menu">Explore the menu</Link>
+              <Link className="btn secondary" href="/rooms">Book a room</Link>
             </div>
           </div>
-        </div>
-        <div className="hero-meta">
-          <div className="container">
-            <span><strong>Hours</strong>{SITE.hours}</span>
-            <span><strong>Location</strong>{SITE.city}</span>
-            <span><strong>Call</strong>{SITE.phone}</span>
+          <div className="hero-bar">
+            <p className="hero-bar-title">Check room availability</p>
+            <BookingBar />
           </div>
         </div>
       </section>
 
-      {/* STORY */}
-      <section className="block" id="story">
+      {/* 02 · TWO WAYS TO ENJOY */}
+      <section className="block" id="explore">
+        <div className="container">
+          <SectionHead no="01" eyebrow="Explore" title="Two ways to enjoy Spice Garden" />
+          <div className="two-up">
+            <Link href="/menu" className="tile">
+              <img src="/images/thali.jpg" alt="" aria-hidden="true" />
+              <div className="tile-body">
+                <span className="eyebrow">Restaurant &amp; takeaway</span>
+                <h3>Dine in or order online</h3>
+                <p>Vegetarian, non-vegetarian, sweets and drinks, with fresh prices and live order tracking.</p>
+                <span className="tile-link">View the menu →</span>
+              </div>
+            </Link>
+            <Link href="/rooms" className="tile">
+              <img src="/images/hotel-suite.jpg" alt="" aria-hidden="true" />
+              <div className="tile-body">
+                <span className="eyebrow">Rooms &amp; suites</span>
+                <h3>Stay with us</h3>
+                <p>Four room types from ₹4,500 a night, with live availability, instant confirmation and check-in from your phone.</p>
+                <span className="tile-link">Check availability →</span>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 03 · STORY */}
+      <section className="block tight" id="story">
         <div className="container split">
           <img className="frame" src="/images/interior.jpg" alt="Warmly lit restaurant dining room at dusk" />
           <div>
-            <span className="eyebrow">Our story</span>
-            <h2>Cooked slowly, the way home cooking should be.</h2>
+            <SectionHead no="02" eyebrow="Our story" title="Cooked slowly, the way home cooking should be." plain />
             <p className="muted">Every masala is ground fresh each morning. Our litti is roasted over charcoal, our dal is simmered for hours, and our breads come straight from the clay oven.</p>
             <ul className="checks">
-              <li>Fresh ingredients sourced from local markets in Bihar</li>
+              <li>Fresh ingredients from local markets in Bihar</li>
               <li>Vegetarian and non-vegetarian menus, clearly marked</li>
-              <li>Dine in, takeaway, or delivered to your door</li>
+              <li>Dine in, takeaway, delivery, or stay the night</li>
             </ul>
-            <p className="signature">— The Spice Garden kitchen</p>
           </div>
         </div>
       </section>
 
-      {/* SIGNATURE DISHES */}
-      <section className="block tight" style={{ paddingTop: 40 }}>
+      {/* 04 · SIGNATURE DISHES */}
+      <section className="block tight">
         <div className="container">
-          <div className="row" style={{ alignItems: "flex-end", marginBottom: 36, flexWrap: "wrap" }}>
-            <div>
-              <span className="eyebrow">Signature dishes</span>
-              <h2 style={{ marginBottom: 0 }}>Guests come back for these</h2>
-            </div>
-            <Link className="btn light-ghost" href="/menu">See full menu →</Link>
+          <div className="section-row">
+            <SectionHead no="03" eyebrow="Signature dishes" title="Guests come back for these" />
+            <Link className="btn light-ghost" href="/menu">Full menu →</Link>
           </div>
           <div className="dish-grid">
             {signature.map((item) => (
@@ -72,80 +93,73 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* FEATURES (dark band) */}
+      {/* 05 · ROOMS PREVIEW */}
+      <section className="block band-light" id="rooms">
+        <div className="container">
+          <div className="section-row">
+            <SectionHead no="04" eyebrow="Rooms & suites" title="Your home away from home" />
+            <Link className="btn dark" href="/rooms">See all rooms →</Link>
+          </div>
+          <div className="room-preview">
+            {roomTypes.map((rt) => (
+              <Link key={rt.id} href="/rooms" className="mini-room">
+                <img src={rt.image} alt={rt.name} loading="lazy" />
+                <div>
+                  <h3>{rt.name}</h3>
+                  <p className="muted small">{rt.size} · sleeps {rt.capacity}</p>
+                  <p className="price-sm">{formatMoney(rt.pricePaise)} <span className="muted">/ night</span></p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 06 · WHY US (dark band) */}
       <section className="block band">
         <div className="container">
-          <span className="eyebrow" style={{ color: "var(--gold)" }}>Why order with us</span>
-          <h2>Simple, safe and always on time.</h2>
+          <SectionHead no="05" eyebrow="Why choose us" title="Simple, safe and always on time" dark />
           <div className="feature-grid">
             <div className="feature">
               <div className="num">01</div>
-              <h3>Freshly priced, every order</h3>
-              <p>Your total is calculated fresh from our kitchen menu, so what you see at checkout is what you pay.</p>
+              <h3>Honest prices</h3>
+              <p>Your total is calculated from our menu and rate card, so what you see is what you pay, tax included.</p>
             </div>
             <div className="feature">
               <div className="num">02</div>
               <h3>Secure payments</h3>
-              <p>Pay with UPI, cards or net banking, or choose cash on delivery. Every payment is verified before confirmation.</p>
+              <p>Pay with UPI, cards or net banking, or settle at the hotel. Every payment is verified before confirmation.</p>
             </div>
             <div className="feature">
               <div className="num">03</div>
-              <h3>Track your order live</h3>
-              <p>From the kitchen to your doorstep, follow each step of your meal on your phone.</p>
+              <h3>Live tracking</h3>
+              <p>Follow your food order from kitchen to door, and your booking from confirmation to checkout.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* DESSERT SPLIT */}
-      <section className="block">
-        <div className="container split reverse">
-          <div className="text">
-            <span className="eyebrow">Finish sweetly</span>
-            <h2>Gulab jamun, warm in rose syrup.</h2>
-            <p className="muted">Pair it with a chilled sweet lassi flecked with cardamom and pistachio. A traditional end to a long, happy meal.</p>
-            <div className="btn-row" style={{ marginTop: 22 }}>
-              <Link className="btn dark" href="/menu">Browse desserts &amp; drinks</Link>
-            </div>
-          </div>
-          <img className="frame" src="/images/dessert-lassi.jpg" alt="Gulab jamun in rose syrup beside a glass of sweet lassi" />
-        </div>
-      </section>
-
-      {/* VISIT */}
-      <section className="block tight" id="visit" style={{ paddingTop: 40 }}>
-        <div className="container split">
-          <div>
-            <span className="eyebrow">Visit us</span>
-            <h2>Come hungry, leave happy.</h2>
-            <p className="muted">We’re open every day. Walk in, call ahead, or order online and enjoy it at home.</p>
-            <div className="visit-card" style={{ marginTop: 26 }}>
-              <table className="hours-table">
-                <tbody>
-                  <tr><td><strong>Address</strong></td><td>{SITE.city}</td></tr>
-                  <tr><td><strong>Hours</strong></td><td>{SITE.hours}</td></tr>
-                  <tr><td><strong>Phone</strong></td><td><a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a></td></tr>
-                  <tr><td><strong>Email</strong></td><td><a href={`mailto:${SITE.email}`}>{SITE.email}</a></td></tr>
-                  <tr><td><strong>Delivery fee</strong></td><td>{formatMoney(SITE.deliveryFee)}</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <img className="frame" src="/images/thali.jpg" alt="A traditional Indian thali with dal, curries, rice and roti" />
-        </div>
-      </section>
-
-      {/* CTA */}
+      {/* 07 · CTA */}
       <section className="cta-band">
         <img src="/images/hero.jpg" alt="" aria-hidden="true" />
         <div className="container">
-          <span className="eyebrow" style={{ color: "var(--gold)" }}>Hungry yet?</span>
-          <h2>Your table is ready when you are.</h2>
+          <span className="eyebrow" style={{ color: "var(--gold)" }}>Hungry or on holiday?</span>
+          <h2>Your table or your room is ready.</h2>
           <div className="btn-row" style={{ justifyContent: "center", marginTop: 26 }}>
-            <Link className="btn" href="/menu">Order online now</Link>
+            <Link className="btn" href="/menu">Order online</Link>
+            <Link className="btn secondary" href="/rooms">Book a room</Link>
           </div>
         </div>
       </section>
     </>
+  );
+}
+
+function SectionHead({ no, eyebrow, title, plain, dark }: { no: string; eyebrow: string; title: string; plain?: boolean; dark?: boolean }) {
+  return (
+    <div className={`section-head${plain ? " plain" : ""}`}>
+      <span className="eyebrow" style={dark ? { color: "var(--gold)" } : undefined}>{no} · {eyebrow}</span>
+      <h2 style={dark ? { color: "#fff" } : undefined}>{title}</h2>
+    </div>
   );
 }

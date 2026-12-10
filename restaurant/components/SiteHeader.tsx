@@ -26,9 +26,10 @@ export function SiteHeader() {
         </Link>
         <nav className="navlinks" aria-label="Main">
           <Link href="/menu" className="hide-sm">Menu</Link>
+          <Link href="/rooms" className="hide-sm">Rooms</Link>
           <Link href="/#story" className="hide-sm">Our story</Link>
-          <Link href="/#visit" className="hide-sm">Visit</Link>
           <Link href="/checkout" className="cartlink">Cart <CartBadge /></Link>
+          <Link href="/rooms" className="cta ghost">Book a room</Link>
           <Link href="/menu" className="cta">Order online</Link>
         </nav>
       </div>

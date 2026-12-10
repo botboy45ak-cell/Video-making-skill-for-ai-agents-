@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdmin, isResponse } from "@/lib/guard";
 import { apiError, NO_STORE, readJson } from "@/lib/http";
-import { statusSchema } from "@/lib/validation";
+import { orderStatusSchema as statusSchema } from "@/lib/validation";
 import { changeOrderStatus } from "@/lib/orders";
 
 export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }> }) {
