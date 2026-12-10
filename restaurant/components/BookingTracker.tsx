@@ -2,6 +2,8 @@
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import { formatMoney } from "@/lib/site";
+import { StepTracker } from "./StepTracker";
+import { bookingSteps } from "@/lib/progress";
 
 type Booking = {
   id: string;
@@ -21,11 +23,6 @@ type Booking = {
   paymentStatus: "pending" | "paid" | "due_at_hotel" | "refund_due";
 };
 
-const STEPS: { key: Booking["status"]; label: string }[] = [
-  { key: "confirmed", label: "Booking confirmed" },
-  { key: "checked_in", label: "Checked in" },
-  { key: "checked_out", label: "Checked out" },
-];
 const PAY: Record<Booking["paymentStatus"], string> = {
   pending: "Payment pending",
   paid: "Paid",
@@ -56,25 +53,21 @@ export function BookingTracker({ bookingId }: { bookingId: string }) {
   if (error) return <div className="error">{error}</div>;
   if (!booking) return <p className="muted">Loading your booking…</p>;
 
-  const idx = STEPS.findIndex((s) => s.key === booking.status);
+  const { steps, cancelled } = bookingSteps(booking);
   return (
-    <div className="grid2">
+    <div className="track-layout">
       <div className="card">
-        <div className="row" style={{ justifyContent: "flex-start", gap: 10 }}>
-          <span className="badge">{booking.code}</span>
-          <span className={booking.status === "cancelled" ? "badge cancelled" : "badge paid"}>{booking.status.replace("_", " ")}</span>
-        </div>
-        <h2 style={{ marginTop: 14 }}>{booking.roomTypeName}{booking.assignedRoomNumber ? <span className="muted"> · Room {booking.assignedRoomNumber}</span> : null}</h2>
-        <p className="muted">{booking.checkIn} → {booking.checkOut} · {booking.nights} {booking.nights === 1 ? "night" : "nights"} · {booking.guests} {booking.guests === 1 ? "guest" : "guests"}</p>
-
-        <ol className="steps">
-          {STEPS.map((s, i) => (
-            <li key={s.key} className={i <= idx && booking.status !== "cancelled" ? "done" : ""}>{s.label}</li>
-          ))}
-        </ol>
-        {booking.status === "cancelled" && <p className="error">This booking was cancelled. Please contact the hotel for help.</p>}
+        <p className="eyebrow">Booking code · <span className="code">{booking.code}</span></p>
+        <h2 className="track-title">
+          {cancelled ? "Booking cancelled" : steps.find((s) => s.current)?.label ?? "Stay complete"}
+        </h2>
+        <p className="muted">
+          {booking.roomTypeName}{booking.assignedRoomNumber ? ` · Room ${booking.assignedRoomNumber}` : ""} · {booking.checkIn} → {booking.checkOut} · {booking.nights} {booking.nights === 1 ? "night" : "nights"} · {booking.guests} {booking.guests === 1 ? "guest" : "guests"}
+        </p>
+        <StepTracker steps={steps} cancelled={cancelled} />
+        {cancelled && <p className="error">This booking was cancelled. Please contact the hotel for help.</p>}
         {booking.status === "confirmed" && <p className="muted small">Please bring a valid photo ID at check-in. Check-in from {booking.checkIn}.</p>}
-        {booking.paymentMethod === "online" && booking.paymentStatus === "pending" && booking.status !== "cancelled" && (
+        {booking.paymentMethod === "online" && booking.paymentStatus === "pending" && !cancelled && (
           <Link className="btn" href={`/pay-booking/${booking.id}`}>Complete payment</Link>
         )}
       </div>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { read, type MenuItem } from "@/lib/db";
 import { SITE } from "@/lib/site";
 import { DishCard } from "@/components/DishCard";
-import { BookingBar } from "@/components/BookingBar";
+import { MENU_GROUPS } from "@/lib/menu-seed";
 import { formatMoney } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -28,9 +28,24 @@ export default async function Home() {
               <Link className="btn secondary" href="/rooms">Book a room</Link>
             </div>
           </div>
-          <div className="hero-bar">
-            <p className="hero-bar-title">Check room availability</p>
-            <BookingBar />
+        </div>
+      </section>
+
+      {/* 01b · WHAT WE SERVE */}
+      <section className="block tight serves" id="serves" aria-labelledby="serves-title">
+        <div className="container">
+          <SectionHead no="01" eyebrow="What we serve" title="Four kinds of menu, one kitchen" id="serves-title" />
+          <div className="serve-grid">
+            {MENU_GROUPS.map((g) => (
+              <Link key={g.slug} href={`/menu#${g.slug}`} className="serve-card">
+                <h3>{g.label}</h3>
+                <p className="muted small">{g.blurb}</p>
+                <ul>
+                  {g.categories.map((c) => <li key={c}>{c}</li>)}
+                </ul>
+                <span className="tile-link">Browse {g.label.toLowerCase()} →</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -38,7 +53,7 @@ export default async function Home() {
       {/* 02 · TWO WAYS TO ENJOY */}
       <section className="block" id="explore">
         <div className="container">
-          <SectionHead no="01" eyebrow="Explore" title="Two ways to enjoy Spice Garden" />
+          <SectionHead no="02" eyebrow="Explore" title="Two ways to enjoy Spice Garden" />
           <div className="two-up">
             <Link href="/menu" className="tile">
               <img src="/images/thali.jpg" alt="" aria-hidden="true" />
@@ -67,7 +82,7 @@ export default async function Home() {
         <div className="container split">
           <img className="frame" src="/images/interior.jpg" alt="Warmly lit restaurant dining room at dusk" />
           <div>
-            <SectionHead no="02" eyebrow="Our story" title="Cooked slowly, the way home cooking should be." plain />
+            <SectionHead no="03" eyebrow="Our story" title="Cooked slowly, the way home cooking should be." plain />
             <p className="muted">Every masala is ground fresh each morning. Our litti is roasted over charcoal, our dal is simmered for hours, and our breads come straight from the clay oven.</p>
             <ul className="checks">
               <li>Fresh ingredients from local markets in Bihar</li>
@@ -82,7 +97,7 @@ export default async function Home() {
       <section className="block tight">
         <div className="container">
           <div className="section-row">
-            <SectionHead no="03" eyebrow="Signature dishes" title="Guests come back for these" />
+            <SectionHead no="04" eyebrow="Signature dishes" title="Guests come back for these" />
             <Link className="btn light-ghost" href="/menu">Full menu →</Link>
           </div>
           <div className="dish-grid">
@@ -97,7 +112,7 @@ export default async function Home() {
       <section className="block band-light" id="rooms">
         <div className="container">
           <div className="section-row">
-            <SectionHead no="04" eyebrow="Rooms & suites" title="Your home away from home" />
+            <SectionHead no="05" eyebrow="Rooms & suites" title="Your home away from home" />
             <Link className="btn dark" href="/rooms">See all rooms →</Link>
           </div>
           <div className="room-preview">
@@ -118,7 +133,7 @@ export default async function Home() {
       {/* 06 · WHY US (dark band) */}
       <section className="block band">
         <div className="container">
-          <SectionHead no="05" eyebrow="Why choose us" title="Simple, safe and always on time" dark />
+          <SectionHead no="06" eyebrow="Why choose us" title="Simple, safe and always on time" dark />
           <div className="feature-grid">
             <div className="feature">
               <div className="num">01</div>
@@ -155,11 +170,11 @@ export default async function Home() {
   );
 }
 
-function SectionHead({ no, eyebrow, title, plain, dark }: { no: string; eyebrow: string; title: string; plain?: boolean; dark?: boolean }) {
+function SectionHead({ no, eyebrow, title, plain, dark, id }: { no: string; eyebrow: string; title: string; plain?: boolean; dark?: boolean; id?: string }) {
   return (
     <div className={`section-head${plain ? " plain" : ""}`}>
       <span className="eyebrow" style={dark ? { color: "var(--gold)" } : undefined}>{no} · {eyebrow}</span>
-      <h2 style={dark ? { color: "#fff" } : undefined}>{title}</h2>
+      <h2 id={id} style={dark ? { color: "#fff" } : undefined}>{title}</h2>
     </div>
   );
 }

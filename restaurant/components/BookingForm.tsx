@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { SITE } from "@/lib/site";
+import { bookingMissing } from "@/lib/client-validate";
 
 type Created = {
   bookingId: string;
@@ -26,6 +27,8 @@ export function BookingForm({ roomTypeId, checkIn, checkOut, guests, maxGuests }
   const [busy, setBusy] = useState(false);
   const [method, setMethod] = useState<"online" | "hotel">("online");
   const [form, setForm] = useState({ guestName: "", guestPhone: "", guestEmail: "", notes: "", guests });
+  const missing = bookingMissing({ name: form.guestName, phone: form.guestPhone, email: form.guestEmail });
+  const ready = missing.length === 0 && !busy;
 
   async function openRazorpay(c: Created) {
     await new Promise<void>((resolve, reject) => {
@@ -66,6 +69,7 @@ export function BookingForm({ roomTypeId, checkIn, checkOut, guests, maxGuests }
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    if (missing.length) return setError(`Please complete: ${missing[0]}.`);
     setBusy(true);
     try {
       const res = await fetch("/api/bookings", {
@@ -92,7 +96,7 @@ export function BookingForm({ roomTypeId, checkIn, checkOut, guests, maxGuests }
   }
 
   return (
-    <form className="card" onSubmit={submit} noValidate={false}>
+    <form className="card" onSubmit={submit} noValidate>
       <h3>Guest details</h3>
       <div className="two-col">
         <div>
@@ -133,9 +137,15 @@ export function BookingForm({ roomTypeId, checkIn, checkOut, guests, maxGuests }
         </label>
       </div>
 
+      {missing.length > 0 && (
+        <div className="missing" role="status" aria-live="polite">
+          <strong>Still needed before you can confirm:</strong>
+          <ul>{missing.map((m) => <li key={m}>{m}</li>)}</ul>
+        </div>
+      )}
       {error && <div className="error" role="alert">{error}</div>}
-      <button className="btn" disabled={busy} style={{ marginTop: 18, width: "100%" }}>
-        {busy ? "Booking…" : method === "online" ? "Confirm & pay online" : "Confirm booking"}
+      <button className={`btn btn-block${ready ? "" : " is-muted"}`} disabled={!ready} aria-disabled={!ready} style={{ marginTop: 18 }}>
+        {busy ? "Booking…" : !ready && missing.length ? "Complete the details above" : method === "online" ? "Confirm & pay online" : "Confirm booking"}
       </button>
       <p className="muted small" style={{ marginTop: 12 }}>Your room is held the moment you confirm. Availability is re-checked on our server.</p>
     </form>

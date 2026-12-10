@@ -9,6 +9,7 @@ import { SITE } from "@/lib/site";
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -16,6 +17,11 @@ export function SiteHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Ask the server whether a customer is logged in (the cookie itself is httpOnly and cannot be read here).
+  useEffect(() => {
+    fetch("/api/account", { cache: "no-store" }).then((r) => setSignedIn(r.ok)).catch(() => setSignedIn(false));
+  }, [pathname]);
 
   const solid = scrolled || pathname !== "/";
   return (
@@ -28,6 +34,7 @@ export function SiteHeader() {
           <Link href="/menu" className="hide-sm">Menu</Link>
           <Link href="/rooms" className="hide-sm">Rooms</Link>
           <Link href="/#story" className="hide-sm">Our story</Link>
+          {signedIn ? <Link href="/account" className="hide-sm">My account</Link> : <Link href="/login" className="hide-sm">Log in</Link>}
           <Link href="/checkout" className="cartlink">Cart <CartBadge /></Link>
           <Link href="/rooms" className="cta ghost">Book a room</Link>
           <Link href="/menu" className="cta">Order online</Link>

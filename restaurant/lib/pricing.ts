@@ -25,6 +25,7 @@ export function priceOrder(lines: CartLine[], menu: MenuItem[]) {
       menuItemId: item.id,
       name: item.name,
       unitPricePaise: item.pricePaise,
+      image: item.image,
       quantity,
       lineTotalPaise: item.pricePaise * quantity,
     };

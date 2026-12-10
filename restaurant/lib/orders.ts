@@ -66,7 +66,7 @@ export function publicOrderView(o: Order) {
     status: o.status,
     paymentMethod: o.paymentMethod,
     paymentStatus: o.paymentStatus,
-    items: o.items.map((i) => ({ name: i.name, quantity: i.quantity, lineTotalPaise: i.lineTotalPaise })),
+    items: o.items.map((i) => ({ name: i.name, quantity: i.quantity, lineTotalPaise: i.lineTotalPaise, image: i.image })),
     subtotalPaise: o.subtotalPaise,
     taxPaise: o.taxPaise,
     deliveryFeePaise: o.deliveryFeePaise,

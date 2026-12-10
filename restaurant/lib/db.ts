@@ -29,7 +29,8 @@ export type Order = {
   customerName: string;
   customerPhone: string;
   customerAddress: string;
-  items: { menuItemId: string; name: string; unitPricePaise: number; quantity: number; lineTotalPaise: number }[];
+  customerId?: string;
+  items: { menuItemId: string; name: string; unitPricePaise: number; quantity: number; lineTotalPaise: number; image?: string }[];
   subtotalPaise: number;
   deliveryFeePaise: number;
   taxPaise: number;
@@ -72,6 +73,7 @@ export type Booking = {
   guestName: string;
   guestPhone: string;
   guestEmail?: string;
+  customerId?: string;
   guests: number;
   checkIn: string; // YYYY-MM-DD (Indian local date)
   checkOut: string; // YYYY-MM-DD, exclusive (checkout morning)
@@ -90,8 +92,18 @@ export type Booking = {
   updatedAt: string;
 };
 
+export type Customer = {
+  id: string;
+  name: string;
+  email: string; // stored lowercase, unique
+  phone: string;
+  passwordHash: string;
+  createdAt: string;
+};
+
 type DbShape = {
   menuVersion?: number;
+  customers?: Customer[];
   menu: MenuItem[];
   orders: Order[];
   roomTypes: RoomType[];
@@ -113,6 +125,7 @@ function seedDb(): DbShape {
     roomTypes: structuredClone(ROOM_TYPES),
     rooms: structuredClone(ROOMS),
     bookings: [],
+    customers: [],
   };
 }
 
@@ -135,6 +148,7 @@ async function load(): Promise<DbShape> {
   if (!db.roomTypes) db.roomTypes = structuredClone(ROOM_TYPES);
   if (!db.rooms) db.rooms = structuredClone(ROOMS);
   if (!db.bookings) db.bookings = [];
+  if (!db.customers) db.customers = [];
   if (db.menuVersion !== MENU_VERSION) {
     db.menu = structuredClone(SEED_MENU);
     db.menuVersion = MENU_VERSION;

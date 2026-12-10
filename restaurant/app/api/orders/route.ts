@@ -6,6 +6,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { audit } from "@/lib/audit";
 import { BusinessRuleError } from "@/lib/pricing";
 import { env } from "@/lib/env";
+import { getCustomerSession, linkToCustomer } from "@/lib/customer-auth";
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);
@@ -24,6 +25,8 @@ export async function POST(req: Request) {
 
   try {
     const { order, token, gatewayOrderId } = await createOrder(parsed.data, ip);
+    const session = await getCustomerSession();
+    await linkToCustomer("order", order.id, session?.sub);
     return NextResponse.json(
       {
         orderId: order.id,

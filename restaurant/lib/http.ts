@@ -19,10 +19,18 @@ export function isSameOrigin(req: Request): boolean {
     // Non-browser tools (curl) send no Origin. Browsers always send it on POST.
     return !env.isProduction;
   }
+  let originHost: string;
   try {
-    const allowed = new URL(env.siteUrl).origin;
-    const host = req.headers.get("host");
-    return origin === allowed || (host !== null && origin === `http://${host}`) || (host !== null && origin === `https://${host}`);
+    originHost = new URL(origin).host;
+  } catch {
+    return false;
+  }
+  // Behind a proxy (hosting platform, preview), the public host arrives in x-forwarded-host.
+  const forwarded = req.headers.get("x-forwarded-host")?.split(",")[0].trim();
+  const host = forwarded || req.headers.get("host");
+  if (host && originHost === host) return true;
+  try {
+    return new URL(env.siteUrl).host === originHost;
   } catch {
     return false;
   }
