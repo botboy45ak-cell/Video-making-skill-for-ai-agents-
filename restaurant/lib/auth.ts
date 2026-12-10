@@ -1,3 +1,4 @@
+import { sessionCookieOptions } from "./cookie-options";
 import { cookies } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 import { env, requireSessionSecret } from "./env";
@@ -39,13 +40,7 @@ export async function getAdminSession(): Promise<AdminSession | null> {
 }
 
 export function adminCookieOptions(maxAgeSeconds: number) {
-  return {
-    httpOnly: true, // JavaScript on the page (and XSS attacks) cannot read it
-    secure: env.isProduction, // only sent over HTTPS in production
-    sameSite: "strict" as const, // not sent on requests started by other websites (CSRF)
-    path: "/",
-    maxAge: maxAgeSeconds,
-  };
+  return sessionCookieOptions(maxAgeSeconds);
 }
 
 // Brute-force protection: after 5 wrong passwords, lock that IP+username for 15 minutes.

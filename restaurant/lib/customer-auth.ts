@@ -1,3 +1,4 @@
+import { sessionCookieOptions } from "./cookie-options";
 import { cookies } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 import { requireSessionSecret, env } from "./env";
@@ -38,7 +39,7 @@ export async function getCustomerSession(): Promise<CustomerSession | null> {
 }
 
 export function customerCookieOptions(maxAgeSeconds: number) {
-  return { httpOnly: true, secure: env.isProduction, sameSite: "lax" as const, path: "/", maxAge: maxAgeSeconds };
+  return sessionCookieOptions(maxAgeSeconds);
 }
 
 export class AuthError extends Error {}
