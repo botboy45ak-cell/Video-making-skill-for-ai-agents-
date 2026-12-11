@@ -126,7 +126,9 @@ type DbShape = {
   bookings: Booking[];
 };
 
-const DB_PATH = path.join(process.cwd(), "data", "db.json");
+// Where the data file lives. Defaults to ./data/db.json; hosts with a read-only
+// project folder (like Netlify) set DB_PATH to a writable location such as /tmp/...
+const DB_PATH = process.env.DB_PATH || path.join(process.cwd(), "data", "db.json");
 
 let cache: DbShape | null = null;
 // Serialize writes so two requests cannot corrupt the file at the same time.

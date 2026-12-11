@@ -1,0 +1,17 @@
+# Netlify settings for the restaurant site. Netlify reads this when it builds.
+# Set "Base directory" to "restaurant" in the Netlify site settings if you import the whole repository.
+
+[build]
+  command = "npm ci --include=dev && npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 needs Node 20.9 or newer.
+  NODE_VERSION = "22"
+  # Netlify's project folder is read-only at runtime, so the demo data file goes to /tmp.
+  DB_PATH = "/tmp/spice-garden/db.json"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
