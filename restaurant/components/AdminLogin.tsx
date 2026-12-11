@@ -29,7 +29,7 @@ export function AdminLogin() {
           router.replace("/admin");
           return;
         }
-        setError("Login worked, but the session could not be confirmed. Please try again.");
+        setError(`Login worked, but this browser did not keep the session (check failed with code ${check.status}). Please try again, or tell the site owner this code.`);
         setBusy(false);
         return;
       }

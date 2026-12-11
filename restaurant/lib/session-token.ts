@@ -7,7 +7,10 @@ import { cookies } from "next/headers";
 export function bearerToken(req: Request): string | undefined {
   const header = req.headers.get("authorization") ?? "";
   const match = /^Bearer\s+(.+)$/i.exec(header.trim());
-  return match ? match[1] : undefined;
+  if (match) return match[1];
+  // Some preview proxies strip the standard Authorization header; this custom header is the backup.
+  const backup = req.headers.get("x-spice-token")?.trim();
+  return backup || undefined;
 }
 
 export async function tokenFromRequest(req: Request, cookieName: string): Promise<string | undefined> {

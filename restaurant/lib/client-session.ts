@@ -21,5 +21,6 @@ export function clearToken(kind: SessionKind) {
 
 export function authHeaders(kind: SessionKind): Record<string, string> {
   const token = getToken(kind);
-  return token ? { Authorization: `Bearer ${token}` } : {};
+  // Sent twice: the standard header, and a backup header in case a proxy removes the first.
+  return token ? { Authorization: `Bearer ${token}`, "X-Spice-Token": token } : {};
 }
