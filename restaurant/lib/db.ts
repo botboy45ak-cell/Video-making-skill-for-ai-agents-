@@ -112,6 +112,7 @@ export type Customer = {
   googleSub?: string;
   emailVerified: boolean;
   phoneVerified: boolean;
+  address?: string; // optional delivery address saved on the profile
   createdAt: string;
 };
 
@@ -126,7 +127,9 @@ type DbShape = {
   bookings: Booking[];
 };
 
-const DB_PATH = path.join(process.cwd(), "data", "db.json");
+// Where the data file lives. Defaults to ./data/db.json; hosts with a read-only
+// project folder (like Netlify) set DB_PATH to a writable location such as /tmp/...
+const DB_PATH = process.env.DB_PATH || path.join(process.cwd(), "data", "db.json");
 
 let cache: DbShape | null = null;
 // Serialize writes so two requests cannot corrupt the file at the same time.
@@ -148,7 +151,7 @@ async function load(): Promise<DbShape> {
   if (cache) return cache;
   let raw: string | null = null;
   try {
-    raw = await readFile(DB_PATH, "utf8");
+    raw = await readFile(/*turbopackIgnore: true*/ DB_PATH, "utf8");
   } catch {
     raw = null; // no file yet: first run
   }

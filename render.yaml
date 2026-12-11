@@ -1,0 +1,29 @@
+# Render Blueprint: tells Render how to build and run the restaurant website.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: spice-garden
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: restaurant          # the website lives in this folder of the repository
+    buildCommand: npm ci --include=dev && npm run build  # --include=dev: TypeScript tools are needed to build
+    startCommand: npx next start -H 0.0.0.0 -p $PORT
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Random secret that signs login sessions. Render creates it for you.
+      - key: SESSION_SECRET
+        generateValue: true
+      # Admin password hash. You paste this in the Render dashboard (see the setup steps).
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      # Public address of the site, e.g. https://spice-garden.onrender.com. Set after the first deploy.
+      - key: SITE_URL
+        sync: false
+      # Demo payment and SMS modes: no real money moves and no SMS is sent.
+      - key: PAYMENT_MODE
+        value: demo
+      - key: SMS_MODE
+        value: demo

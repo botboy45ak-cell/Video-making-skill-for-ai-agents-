@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { CartBadge } from "./CartBadge";
 import { SITE } from "@/lib/site";
 import { useAuth } from "./AuthProvider";
+import { ProfileMenu } from "./ProfileMenu";
 
 // Transparent over the hero on the home page, turns solid when scrolled (or on inner pages).
 export function SiteHeader() {
@@ -31,7 +32,7 @@ export function SiteHeader() {
           <Link href="/menu" className="hide-sm">Menu</Link>
           <Link href="/rooms" className="hide-sm">Rooms</Link>
           <Link href="/#story" className="hide-sm">Our story</Link>
-          {signedIn ? <Link href="/account" className="hide-sm">My account</Link> : <button type="button" className="hide-sm nav-btn" onClick={() => openLogin()}>Sign in</button>}
+          {signedIn ? <ProfileMenu /> : <button type="button" className="hide-sm nav-btn" onClick={() => openLogin()}>Sign in</button>}
           <Link href="/checkout" className="cartlink">Cart <CartBadge /></Link>
           <Link href="/rooms" className="cta ghost">Book a room</Link>
           <Link href="/menu" className="cta">Order online</Link>

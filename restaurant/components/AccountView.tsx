@@ -7,9 +7,10 @@ import { formatMoney } from "@/lib/site";
 import { authHeaders, clearToken, getToken } from "@/lib/client-session";
 import { useAuth } from "./AuthProvider";
 import { orderSteps, bookingSteps } from "@/lib/progress";
+import { ProfileForm } from "./ProfileForm";
 
 type Data = {
-  customer: { name: string; email: string; phone: string; createdAt: string };
+  customer: { name: string; email: string; phone: string; address: string; emailVerified: boolean; phoneVerified: boolean; createdAt: string };
   orders: { id: string; status: string; paymentMethod: "cod" | "online"; paymentStatus: string; totalPaise: number; createdAt: string; items: { name: string; quantity: number; image?: string }[] }[];
   bookings: { id: string; code: string; status: "confirmed" | "checked_in" | "checked_out" | "cancelled"; roomTypeName: string; checkIn: string; checkOut: string; totalPaise: number; paymentMethod: "online" | "hotel"; paymentStatus: string; createdAt: string; assignedRoomNumber?: string }[];
 };
@@ -58,6 +59,11 @@ export function AccountView() {
           <button className="btn ghost-dark" onClick={logout}>Log out</button>
         </div>
       </div>
+
+      <ProfileForm
+        customer={data.customer}
+        onSaved={(c) => setData((d) => (d ? { ...d, customer: { ...d.customer, name: c.name, address: c.address } } : d))}
+      />
 
       <section className="account-section">
         <h3>Food orders</h3>

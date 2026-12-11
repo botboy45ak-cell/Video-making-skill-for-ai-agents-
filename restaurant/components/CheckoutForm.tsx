@@ -47,7 +47,12 @@ export function CheckoutForm({ settings }: { settings: CheckoutSettings }) {
       if (!r.ok) return;
       const d = await r.json();
       setLoggedIn(true);
-      setForm((f) => ({ ...f, customerName: f.customerName || d.customer.name, customerPhone: f.customerPhone || d.customer.phone }));
+      setForm((f) => ({
+        ...f,
+        customerName: f.customerName || d.customer.name,
+        customerPhone: f.customerPhone || d.customer.phone,
+        customerAddress: f.customerAddress || d.customer.address || "",
+      }));
     }).catch(() => {});
   }, []);
 
@@ -184,7 +189,7 @@ export function CheckoutForm({ settings }: { settings: CheckoutSettings }) {
         <input id="n" autoComplete="name" maxLength={60} value={form.customerName} onChange={(e) => setForm({ ...form, customerName: e.target.value })} />
         <label htmlFor="p">Mobile number <span className="muted small">(optional, taken from your account)</span></label>
         <input id="p" inputMode="tel" autoComplete="tel" placeholder="98765 43210" maxLength={16} value={form.customerPhone} onChange={(e) => setForm({ ...form, customerPhone: e.target.value })} />
-        <label htmlFor="a">Delivery address</label>
+        <label htmlFor="a">Delivery address {loggedIn && form.customerAddress && <span className="muted small">(from your profile, you can change it for this order)</span>}</label>
         <textarea id="a" autoComplete="street-address" maxLength={250} value={form.customerAddress} onChange={(e) => setForm({ ...form, customerAddress: e.target.value })} />
         <h3 style={{ marginTop: 18 }}>Payment</h3>
         <label className="radio"><input type="radio" name="pm" checked={method === "online"} onChange={() => setMethod("online")} />Pay online (UPI / Card / Net banking)</label>

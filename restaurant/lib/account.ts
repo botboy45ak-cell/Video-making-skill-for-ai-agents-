@@ -8,7 +8,16 @@ export async function accountData(customerId: string) {
     const customer = (db.customers ?? []).find((c) => c.id === customerId);
     if (!customer) return null;
     return {
-      customer: { id: customer.id, name: customer.name, email: customer.email, phone: customer.phone, createdAt: customer.createdAt },
+      customer: {
+        id: customer.id,
+        name: customer.name,
+        email: customer.email,
+        phone: customer.phone,
+        address: customer.address ?? "",
+        emailVerified: customer.emailVerified,
+        phoneVerified: customer.phoneVerified,
+        createdAt: customer.createdAt,
+      },
       orders: db.orders
         .filter((o) => o.customerId === customerId)
         .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
