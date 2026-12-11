@@ -10,7 +10,12 @@ export function Motion() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const targets = () => Array.from(document.querySelectorAll<HTMLElement>("main section, main .card, main .dish, main .room, main .serve-card, main .tile, main .feature, main .mini-room, main .sub-section"))
       .filter((el) => !el.dataset.revealSeen);
-    if (reduce || !("IntersectionObserver" in window)) return;
+    // Admin pages never use scroll animation, so staff screens are never hidden behind it.
+    if (path.startsWith("/admin") || reduce || !("IntersectionObserver" in window)) return;
+    // Safety net: if the browser never reports visibility, show everything after 1.5 seconds.
+    const safety = window.setTimeout(() => {
+      document.querySelectorAll<HTMLElement>(".reveal:not(.is-in)").forEach((el) => el.classList.add("is-in"));
+    }, 1500);
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (e.isIntersecting) {
@@ -31,7 +36,7 @@ export function Motion() {
     add();
     const mo = new MutationObserver(add);
     mo.observe(document.body, { childList: true, subtree: true });
-    return () => { io.disconnect(); mo.disconnect(); };
+    return () => { window.clearTimeout(safety); io.disconnect(); mo.disconnect(); };
   }, [path]);
   return null;
 }
