@@ -150,7 +150,7 @@ async function load(): Promise<DbShape> {
   if (cache) return cache;
   let raw: string | null = null;
   try {
-    raw = await readFile(DB_PATH, "utf8");
+    raw = await readFile(/*turbopackIgnore: true*/ DB_PATH, "utf8");
   } catch {
     raw = null; // no file yet: first run
   }
