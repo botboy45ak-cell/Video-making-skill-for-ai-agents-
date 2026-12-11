@@ -87,3 +87,26 @@ export const bookingActionSchema = z
   .strict();
 
 export const trackedOrderSchema = z.object({ orderId: z.uuid(), token: z.string().min(20).max(120) }).strict();
+
+// Owner settings. Every field is optional, so the panel can change one thing at a time.
+export const settingsPatchSchema = z
+  .object({
+    deliveryFeePaise: z.number().int().min(0).max(50000).optional(),
+    taxRateBasisPoints: z.number().int().min(0).max(2000).optional(),
+    acceptingOrders: z.boolean().optional(),
+    acceptingBookings: z.boolean().optional(),
+    announcement: z.string().trim().max(160).optional(),
+    phone: z.string().trim().min(6).max(20).optional(),
+    email: z.union([z.email().max(120), z.literal("")]).optional(),
+    hours: z.string().trim().min(3).max(80).optional(),
+  })
+  .strict();
+
+export const roomTypePatchSchema = z
+  .object({
+    pricePaise: z.number().int().min(10000).max(10_000_000).optional(),
+    capacity: z.number().int().min(1).max(8).optional(),
+    description: z.string().trim().min(2).max(300).optional(),
+    name: z.string().trim().min(2).max(60).optional(),
+  })
+  .strict();

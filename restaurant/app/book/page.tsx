@@ -6,6 +6,7 @@ import { freeRoomCount, priceStay, BookingError } from "@/lib/bookings";
 import { stayProblem, nightsBetween } from "@/lib/dates";
 import { BookingForm } from "@/components/BookingForm";
 import { formatMoney } from "@/lib/site";
+import { getSettings } from "@/lib/settings";
 
 export const metadata: Metadata = { title: "Book your stay", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -20,6 +21,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
 
   if (!roomTypeId || !checkIn || !checkOut || stayProblem(checkIn, checkOut)) redirect("/rooms");
 
+  const settings = await getSettings();
   const data = await read((db) => {
     const rt = db.roomTypes.find((r) => r.id === roomTypeId);
     if (!rt) return null;
@@ -28,8 +30,10 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
   if (!data) redirect("/rooms");
 
   const nights = nightsBetween(checkIn, checkOut);
-  const price = priceStay(data.rt, nights);
-  const problem = data.free < 1 ? "Sorry, this room type is sold out for those dates." : guests > data.rt.capacity ? `${data.rt.name} sleeps up to ${data.rt.capacity} guests.` : null;
+  const price = priceStay(data.rt, nights, settings.taxRateBasisPoints);
+  const problem = !settings.acceptingBookings
+    ? "Online bookings are paused right now. Please call the hotel to book."
+    : data.free < 1 ? "Sorry, this room type is sold out for those dates." : guests > data.rt.capacity ? `${data.rt.name} sleeps up to ${data.rt.capacity} guests.` : null;
 
   return (
     <section className="page-banner short">
@@ -53,7 +57,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
             <h3>{data.rt.name}</h3>
             <p className="muted small">{checkIn} → {checkOut} · {nights} {nights === 1 ? "night" : "nights"} · {guests} {guests === 1 ? "guest" : "guests"}</p>
             <div className="line"><span>{formatMoney(data.rt.pricePaise)} × {nights} nights</span><span>{formatMoney(price.subtotalPaise)}</span></div>
-            <div className="line"><span>Tax (5%)</span><span>{formatMoney(price.taxPaise)}</span></div>
+            <div className="line"><span>Tax ({(settings.taxRateBasisPoints / 100).toFixed(settings.taxRateBasisPoints % 100 ? 2 : 0)}%)</span><span>{formatMoney(price.taxPaise)}</span></div>
             <div className="line total"><span>Total</span><span>{formatMoney(price.totalPaise)}</span></div>
             <p className="muted small">Free cancellation is not included in this demo. Check-in from the arrival date; checkout by 11:00 AM.</p>
           </aside>

@@ -403,9 +403,6 @@ html { scroll-behavior: smooth; }
 @keyframes tab-nudge { 0%, 100% { transform: translateY(-50%) translateX(0); } 50% { transform: translateY(-50%) translateX(-4px); } }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 
-.page-enter { animation: page-in .45s cubic-bezier(.2,.7,.2,1) both; }
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
-.reveal.is-in { opacity: 1; transform: none; }
 .topbar, .btn, .dish, .room, .serve-card, .tile img, .mini-room, .menu-tab, .stepper button, .navlinks > a { transition-timing-function: cubic-bezier(.2,.7,.2,1); }
 .dish:hover, .room:hover, .serve-card:hover, .mini-room:hover { transform: translateY(-3px); }
 .btn:not(:disabled):not(.is-muted):active { transform: scale(.98); }
@@ -457,4 +454,38 @@ html { scroll-behavior: smooth; }
 @media (max-width: 600px) {
   .auth-tab { font-size: 11px; padding: 12px 8px; }
   .sheet { padding: 18px; }
+}
+
+/* ===== Motion v2: page changes, scroll reveal, admin controls ===== */
+/* Page change: the old page fades and lifts away, the new page rises in. */
+::view-transition-old(root) { animation: vt-out .28s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in .55s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-10px) scale(.985); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(26px); filter: blur(3px); } }
+
+/* Top progress bar during page changes */
+.nav-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200; pointer-events: none;
+  background: linear-gradient(90deg, var(--gold, #c9a45c), #f3d78a); transform: scaleX(0); transform-origin: left; opacity: 0;
+  transition: transform .6s cubic-bezier(.2, .7, .2, 1), opacity .35s ease; }
+.nav-progress.on { transform: scaleX(.85); opacity: 1; }
+
+/* Scroll reveal. Content is visible by default; browsers that support scroll-driven animation
+   fade and rise each section as it enters the screen. Older browsers simply show it. */
+@supports (animation-timeline: view()) {
+  .scroll-in { animation: scroll-rise linear backwards; animation-timeline: view(); animation-range: entry 2% entry 38%; }
+}
+@keyframes scroll-rise { from { opacity: 0; transform: translateY(44px); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+
+/* Admin controls */
+.announce { background: #1d1711; color: #f3e6c8; text-align: center; padding: 10px 16px; font-size: 14px; border-bottom: 1px solid rgba(201,164,92,.35); }
+.dish-editor { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 14px; align-items: end; padding: 6px 0; }
+.dish-editor label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+.dish-editor label.check { display: flex; align-items: center; gap: 8px; }
+.switch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.switch-card { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.switch-card p { margin: 4px 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  .scroll-in { animation: none !important; }
 }

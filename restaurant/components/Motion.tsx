@@ -1,42 +1,66 @@
 "use client";
-import { useEffect } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 
-// Scroll animation: sections and cards fade up as they enter the screen.
-// Runs again on every page change, and watches content that loads later (menu, rooms).
+// Smooth page changes for every normal link on the site.
+// 1) Browsers with the View Transitions feature (Chrome, Edge, Android Chrome) cross-fade the old page
+//    into the new one. Other browsers simply change page as usual.
+// 2) A thin gold bar at the top shows that a page is loading.
+// 3) Sections and cards gently rise into view as you scroll (scroll-driven CSS; no content is ever hidden).
+const SCROLL_TARGETS = "main section:not(.hero):not(.page-banner), main .dish, main .room, main .serve-card, main .tile, main .feature, main .mini-room";
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export function Motion() {
+  const router = useRouter();
   const path = usePathname();
+  const [busy, setBusy] = useState(false);
+  const finish = useRef<(() => void) | null>(null);
+
+  // A new page has arrived: complete the transition and the progress bar, and mark its sections for scroll animation.
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const targets = () => Array.from(document.querySelectorAll<HTMLElement>("main section, main .card, main .dish, main .room, main .serve-card, main .tile, main .feature, main .mini-room, main .sub-section"))
-      .filter((el) => !el.dataset.revealSeen);
-    // Admin pages never use scroll animation, so staff screens are never hidden behind it.
-    if (path.startsWith("/admin") || reduce || !("IntersectionObserver" in window)) return;
-    // Safety net: if the browser never reports visibility, show everything after 1.5 seconds.
-    const safety = window.setTimeout(() => {
-      document.querySelectorAll<HTMLElement>(".reveal:not(.is-in)").forEach((el) => el.classList.add("is-in"));
-    }, 1500);
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) {
-          const el = e.target as HTMLElement;
-          const siblings = Array.from(el.parentElement?.children ?? []).indexOf(el);
-          el.style.transitionDelay = `${Math.min(Math.max(siblings, 0), 6) * 60}ms`;
-          el.classList.add("is-in");
-          el.dataset.revealSeen = "1";
-          io.unobserve(el);
-        }
-      }
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    const add = () => targets().forEach((el) => {
-      if (el.classList.contains("is-in")) return;
-      el.classList.add("reveal");
-      io.observe(el);
-    });
-    add();
-    const mo = new MutationObserver(add);
-    mo.observe(document.body, { childList: true, subtree: true });
-    return () => { window.clearTimeout(safety); io.disconnect(); mo.disconnect(); };
+    finish.current?.();
+    finish.current = null;
+    setBusy(false);
+    if (path.startsWith("/admin") || prefersReducedMotion()) return;
+    document.querySelectorAll<HTMLElement>(SCROLL_TARGETS).forEach((el) => el.classList.add("scroll-in"));
   }, [path]);
-  return null;
+
+  useEffect(() => {
+    function onClick(e: MouseEvent) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin || url.pathname.startsWith("/api/")) return;
+      // Same page (for example a "#section" link): let the browser handle it.
+      if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+
+      const dest = url.pathname + url.search + url.hash;
+      // Take over this click before the page's own link handler runs, so the transition can wrap the change.
+      e.preventDefault();
+      e.stopPropagation();
+      setBusy(true);
+
+      if (!("startViewTransition" in document) || prefersReducedMotion()) {
+        router.push(dest);
+        return;
+      }
+      document.startViewTransition(
+        () =>
+          new Promise<void>((resolve) => {
+            finish.current = resolve;
+            window.setTimeout(() => { resolve(); setBusy(false); }, 1500); // safety: never stay stuck
+            router.push(dest);
+          }),
+      );
+    }
+    // Capture phase on window: runs before React's link handling, so the transition can wrap the page change.
+    window.addEventListener("click", onClick, true);
+    return () => window.removeEventListener("click", onClick, true);
+  }, [router]);
+
+  return <div className={`nav-progress${busy ? " on" : ""}`} aria-hidden="true" />;
 }

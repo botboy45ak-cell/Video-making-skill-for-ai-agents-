@@ -8,6 +8,18 @@ import { ROOM_TYPES, ROOMS } from "./rooms-seed";
 // For production, replace this file with Postgres/MySQL (Supabase, Neon, PlanetScale).
 // The rest of the app only calls the functions exported here, so swapping is easy.
 
+// Owner-controlled settings (changed from the admin panel, read everywhere on the server).
+export type SiteSettings = {
+  deliveryFeePaise: number;
+  taxRateBasisPoints: number;
+  acceptingOrders: boolean;
+  acceptingBookings: boolean;
+  announcement: string;
+  phone: string;
+  email: string;
+  hours: string;
+};
+
 export type MenuItem = {
   id: string;
   name: string;
@@ -105,6 +117,7 @@ export type Customer = {
 
 type DbShape = {
   menuVersion?: number;
+  settings?: Partial<SiteSettings>;
   customers?: Customer[];
   menu: MenuItem[];
   orders: Order[];

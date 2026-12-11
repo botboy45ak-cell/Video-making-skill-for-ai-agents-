@@ -20,7 +20,9 @@ export type AuditEvent =
   | "csrf.blocked"
   | "booking.created"
   | "admin.booking.action"
-  | "admin.room.status";
+  | "admin.room.status"
+  | "admin.settings.change"
+  | "admin.roomtype.change";
 
 export async function audit(event: AuditEvent, details: Record<string, string | number | undefined> = {}) {
   const line = JSON.stringify({ time: new Date().toISOString(), event, ...details }) + "\n";

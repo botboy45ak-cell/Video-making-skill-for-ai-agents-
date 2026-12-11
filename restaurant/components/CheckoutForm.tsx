@@ -26,7 +26,9 @@ declare global {
   }
 }
 
-export function CheckoutForm() {
+export type CheckoutSettings = { deliveryFeePaise: number; taxRateBasisPoints: number; acceptingOrders: boolean };
+
+export function CheckoutForm({ settings }: { settings: CheckoutSettings }) {
   const { lines, setQty, clear } = useCart();
   const auth = useAuth();
   const router = useRouter();
@@ -54,12 +56,13 @@ export function CheckoutForm() {
     [lines, menu],
   );
   const subtotal = rows.reduce((s, r) => s + r.price * r.quantity, 0);
-  const tax = Math.round((subtotal * SITE.taxRateBasisPoints) / 10000);
-  const total = subtotal + tax + (rows.length ? SITE.deliveryFee : 0);
+  const tax = Math.round((subtotal * settings.taxRateBasisPoints) / 10000);
+  const total = subtotal + tax + (rows.length ? settings.deliveryFeePaise : 0);
 
   // Everything still missing. The button stays muted until this list is empty.
   const missing = [
     ...(auth.signedIn ? [] : ["Sign in with Google or your phone number"]),
+    ...(settings.acceptingOrders ? [] : ["Ordering is paused right now (the restaurant is not taking orders)"]),
     ...checkoutMissing({
       name: form.customerName,
       phone: form.customerPhone,
@@ -163,7 +166,7 @@ export function CheckoutForm() {
         <div style={{ marginTop: 12 }}>
           <div className="row"><span>Subtotal</span><span>{formatMoney(subtotal)}</span></div>
           <div className="row"><span>Tax (5%)</span><span>{formatMoney(tax)}</span></div>
-          <div className="row"><span>Delivery</span><span>{formatMoney(SITE.deliveryFee)}</span></div>
+          <div className="row"><span>Delivery</span><span>{formatMoney(settings.deliveryFeePaise)}</span></div>
           <div className="row total"><span>Total</span><span>{formatMoney(total)}</span></div>
         </div>
         <p className="muted small">The final total is calculated by our server when you place the order.</p>

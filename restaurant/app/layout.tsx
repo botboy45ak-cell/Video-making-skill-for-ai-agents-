@@ -11,6 +11,10 @@ import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "./globals.css";
 import { SITE } from "@/lib/site";
+import { getSettings } from "@/lib/settings";
+
+// Settings change in the admin panel, so the layout is rendered fresh on each request.
+export const dynamic = "force-dynamic";
 import { CartProvider } from "@/components/CartProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { AuthProvider } from "@/components/AuthProvider";
@@ -24,23 +28,25 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#17110d", width: "device-width", initialScale: 1 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const settings = await getSettings();
   return (
     <html lang="en">
       <body>
         <CartProvider>
         <Motion />
         <AuthProvider>
+          {settings.announcement && <div className="announce" role="status">{settings.announcement}</div>}
           <a className="skip" href="#content">Skip to content</a>
           <SiteHeader />
           <main id="content">{children}</main>
           <footer className="site">
             <div className="container">
               <div className="visit-strip" aria-label="Visit and contact">
-                <div><span>Hours</span>{SITE.hours}</div>
+                <div><span>Hours</span>{settings.hours}</div>
                 <div><span>Location</span>{SITE.city}</div>
-                <div><span>Call</span><a href={`tel:${SITE.phone.replace(/\s/g, "")}`}>{SITE.phone}</a></div>
-                <div><span>Email</span><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+                <div><span>Call</span><a href={`tel:${settings.phone.replace(/\s/g, "")}`}>{settings.phone}</a></div>
+                <div><span>Email</span><a href={`mailto:${settings.email}`}>{settings.email}</a></div>
               </div>
               <div className="foot-grid">
                 <div>

@@ -2,7 +2,8 @@ import { audit } from "./audit";
 import { createGatewayOrder } from "./payments";
 import { newToken, hashToken, safeEqual } from "./security-crypto";
 import { transact, read, newId, type Order, type OrderStatus, type MenuItem } from "./db";
-import { priceOrder, type CartLine } from "./pricing";
+import { priceOrder, BusinessRuleError, type CartLine } from "./pricing";
+import { mergeSettings } from "./settings";
 import { env } from "./env";
 
 export async function createOrder(input: {
@@ -15,7 +16,12 @@ export async function createOrder(input: {
   // Price and create in ONE transaction, so the menu cannot change in between.
   const token = newToken();
   const order = await transact((db) => {
-    const priced = priceOrder(input.items, db.menu as MenuItem[]);
+    const s = mergeSettings(db.settings);
+    if (!s.acceptingOrders) throw new BusinessRuleError("We are not taking orders right now. Please try again later.");
+    const priced = priceOrder(input.items, db.menu as MenuItem[], {
+      deliveryFeePaise: s.deliveryFeePaise,
+      taxRateBasisPoints: s.taxRateBasisPoints,
+    });
     const now = new Date().toISOString();
     const record: Order = {
       id: newId(),

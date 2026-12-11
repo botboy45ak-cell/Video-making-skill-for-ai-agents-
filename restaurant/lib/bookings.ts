@@ -4,14 +4,15 @@ import { read, transact, newId, type Booking, type BookingStatus, type Room, typ
 import { createGatewayOrder } from "./payments";
 import { newToken, hashToken, safeEqual } from "./security-crypto";
 import { SITE } from "./site";
+import { mergeSettings } from "./settings";
 import { todayIST, stayProblem, nightsBetween } from "./dates";
 
 export class BookingError extends Error {}
 
 // Money for a stay: nightly rate x nights, plus tax. Calculated on the server only.
-export function priceStay(roomType: RoomType, nights: number) {
+export function priceStay(roomType: RoomType, nights: number, taxRateBasisPoints: number = SITE.taxRateBasisPoints) {
   const subtotalPaise = roomType.pricePaise * nights;
-  const taxPaise = Math.round((subtotalPaise * SITE.taxRateBasisPoints) / 10000);
+  const taxPaise = Math.round((subtotalPaise * taxRateBasisPoints) / 10000);
   return { nights, nightlyPaise: roomType.pricePaise, subtotalPaise, taxPaise, totalPaise: subtotalPaise + taxPaise };
 }
 
@@ -45,7 +46,7 @@ export async function searchAvailability(checkIn: string, checkOut: string, gues
       roomType: rt,
       available: freeRoomCount(db, rt.id, checkIn, checkOut),
       fits: rt.capacity >= guests,
-      ...priceStay(rt, nights),
+      ...priceStay(rt, nights, mergeSettings(db.settings).taxRateBasisPoints),
     })),
   );
 }
@@ -81,6 +82,8 @@ export async function createBooking(
   const token = newToken();
   // Availability check and insert happen in ONE serialized transaction, so two guests can never book the last room.
   const booking = await transact((db) => {
+    const s = mergeSettings(db.settings);
+    if (!s.acceptingBookings) throw new BookingError("We are not taking room bookings right now. Please call the hotel.");
     const rt = db.roomTypes.find((r) => r.id === input.roomTypeId);
     if (!rt) throw new BookingError("That room type is not available.");
     if (input.guests > rt.capacity) throw new BookingError(`${rt.name} sleeps up to ${rt.capacity} guests.`);
@@ -89,7 +92,7 @@ export async function createBooking(
     }
     const now = new Date().toISOString();
     const existing = new Set(db.bookings.map((b) => b.code));
-    const priced = priceStay(rt, nightsBetween(input.checkIn, input.checkOut));
+    const priced = priceStay(rt, nightsBetween(input.checkIn, input.checkOut), s.taxRateBasisPoints);
     const record: Booking = {
       id: newId(),
       code: newCode(existing),
