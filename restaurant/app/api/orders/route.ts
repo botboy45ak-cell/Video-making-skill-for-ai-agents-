@@ -18,6 +18,9 @@ export async function POST(req: Request) {
   const limit = rateLimit(`order:${ip}`, 10, 60_000);
   if (!limit.ok) return apiError(429, "Too many orders. Please wait a minute.", { "Retry-After": String(limit.retryAfterSeconds) });
 
+  // Sign-in is required before any order or booking.
+  const session = await getCustomerSessionFromRequest(req);
+  if (!session) return apiError(401, "Please verify your phone or Google account to place an order.");
   const body = await readJson(req);
   if (body === null) return apiError(400, "Invalid request.");
   const parsed = checkoutSchema.safeParse(body);
@@ -25,8 +28,7 @@ export async function POST(req: Request) {
 
   try {
     const { order, token, gatewayOrderId } = await createOrder(parsed.data, ip);
-    const session = await getCustomerSessionFromRequest(req);
-    await linkToCustomer("order", order.id, session?.sub);
+    await linkToCustomer("order", order.id, session.sub);
     return NextResponse.json(
       {
         orderId: order.id,

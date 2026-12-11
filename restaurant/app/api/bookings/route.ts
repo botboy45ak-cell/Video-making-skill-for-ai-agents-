@@ -12,6 +12,9 @@ export async function POST(req: Request) {
   const limit = rateLimit(`booking:${ip}`, 6, 60_000);
   if (!limit.ok) return apiError(429, "Too many booking attempts. Please wait a minute.", { "Retry-After": String(limit.retryAfterSeconds) });
 
+  // Sign-in is required before any order or booking.
+  const session = await getCustomerSessionFromRequest(req);
+  if (!session) return apiError(401, "Please verify your phone or Google account to book a room.");
   const parsed = bookingSchema.safeParse(await readJson(req));
   if (!parsed.success) return apiError(400, parsed.error.issues[0]?.message ?? "Please check your booking details.");
 
@@ -20,8 +23,7 @@ export async function POST(req: Request) {
       { ...parsed.data, guestEmail: parsed.data.guestEmail || undefined },
       ip,
     );
-    const session = await getCustomerSessionFromRequest(req);
-    await linkToCustomer("booking", booking.id, session?.sub);
+    await linkToCustomer("booking", booking.id, session.sub);
     return NextResponse.json(
       {
         bookingId: booking.id,

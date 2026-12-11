@@ -7,6 +7,7 @@ import { Money } from "./Money";
 import { SITE, formatMoney } from "@/lib/site";
 import { checkoutMissing } from "@/lib/client-validate";
 import { authHeaders } from "@/lib/client-session";
+import { useAuth } from "./AuthProvider";
 
 type MenuLite = { id: string; name: string; pricePaise: number; available: boolean };
 type Created = {
@@ -27,6 +28,7 @@ declare global {
 
 export function CheckoutForm() {
   const { lines, setQty, clear } = useCart();
+  const auth = useAuth();
   const router = useRouter();
   const [menu, setMenu] = useState<MenuLite[]>([]);
   const [error, setError] = useState("");
@@ -56,13 +58,16 @@ export function CheckoutForm() {
   const total = subtotal + tax + (rows.length ? SITE.deliveryFee : 0);
 
   // Everything still missing. The button stays muted until this list is empty.
-  const missing = checkoutMissing({
-    name: form.customerName,
-    phone: form.customerPhone,
-    address: form.customerAddress,
-    cartCount: lines.length,
-    hasUnavailable: rows.some((r) => r.unavailable),
-  });
+  const missing = [
+    ...(auth.signedIn ? [] : ["Sign in with Google or your phone number"]),
+    ...checkoutMissing({
+      name: form.customerName,
+      phone: form.customerPhone,
+      address: form.customerAddress,
+      cartCount: lines.length,
+      hasUnavailable: rows.some((r) => r.unavailable),
+    }),
+  ];
   const ready = missing.length === 0 && !busy;
 
   async function openRazorpay(created: Created, token: string) {
@@ -105,6 +110,7 @@ export function CheckoutForm() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    if (!auth.signedIn) return auth.openLogin("Sign in to place your order. It will be saved to your account.");
     if (missing.length) return setError(`Please complete: ${missing[0]}.`);
     setBusy(true);
     try {
@@ -165,8 +171,11 @@ export function CheckoutForm() {
 
       <form className="card" onSubmit={submit} noValidate>
         <h3>Delivery details</h3>
-        {!loggedIn && (
-          <p className="muted small">Have an account? <Link href="/login?next=/checkout">Log in</Link> to save this order to your history.</p>
+        {!auth.signedIn && (
+          <div className="gate">
+            <p>Sign in to place your order. It is saved to your account and history.</p>
+            <button type="button" className="btn small" onClick={() => auth.openLogin("Sign in with Google or your phone to place your order.")}>Sign in</button>
+          </div>
         )}
         <label htmlFor="n">Full name</label>
         <input id="n" autoComplete="name" maxLength={60} value={form.customerName} onChange={(e) => setForm({ ...form, customerName: e.target.value })} />

@@ -95,9 +95,11 @@ export type Booking = {
 export type Customer = {
   id: string;
   name: string;
-  email: string; // stored lowercase, unique
-  phone: string;
-  passwordHash: string;
+  email: string; // lowercase; from Google, or empty
+  phone: string; // 10-digit Indian mobile; from OTP, or empty
+  googleSub?: string;
+  emailVerified: boolean;
+  phoneVerified: boolean;
   createdAt: string;
 };
 

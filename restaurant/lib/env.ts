@@ -10,6 +10,9 @@ export const env = {
   razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET ?? "",
   razorpayWebhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET ?? "",
   siteUrl: process.env.SITE_URL ?? "http://localhost:3000",
+  googleClientId: process.env.GOOGLE_CLIENT_ID ?? "", // public ID from Google Cloud (not a secret)
+  // "demo": OTP codes are shown on screen, no SMS is sent. "provider": real SMS (needs a provider set up).
+  smsMode: (process.env.SMS_MODE ?? "demo") as "demo" | "provider",
   isProduction: process.env.NODE_ENV === "production",
 };
 

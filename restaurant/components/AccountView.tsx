@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Money } from "./Money";
 import { formatMoney } from "@/lib/site";
 import { authHeaders, clearToken, getToken } from "@/lib/client-session";
+import { useAuth } from "./AuthProvider";
 import { orderSteps, bookingSteps } from "@/lib/progress";
 
 type Data = {
@@ -18,6 +19,7 @@ const BOOKING_LABEL: Record<string, string> = { confirmed: "Confirmed", checked_
 
 export function AccountView() {
   const router = useRouter();
+  const auth = useAuth();
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState("");
 
@@ -34,8 +36,7 @@ export function AccountView() {
   }, [router]);
 
   async function logout() {
-    clearToken("customer");
-    await fetch("/api/auth/logout", { method: "POST" });
+    await auth.logout();
     router.push("/");
     router.refresh();
   }

@@ -13,6 +13,8 @@ import "./globals.css";
 import { SITE } from "@/lib/site";
 import { CartProvider } from "@/components/CartProvider";
 import { SiteHeader } from "@/components/SiteHeader";
+import { AuthProvider } from "@/components/AuthProvider";
+import { Motion } from "@/components/Motion";
 
 export const metadata: Metadata = {
   title: { default: SITE.name, template: `%s · ${SITE.name}` },
@@ -27,6 +29,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <CartProvider>
+        <Motion />
+        <AuthProvider>
           <a className="skip" href="#content">Skip to content</a>
           <SiteHeader />
           <main id="content">{children}</main>
@@ -61,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </div>
             </div>
           </footer>
+        </AuthProvider>
         </CartProvider>
       </body>
     </html>

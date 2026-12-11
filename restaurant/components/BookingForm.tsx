@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { SITE } from "@/lib/site";
 import { bookingMissing } from "@/lib/client-validate";
 import { authHeaders } from "@/lib/client-session";
+import { useAuth } from "./AuthProvider";
 
 type Created = {
   bookingId: string;
@@ -24,11 +25,15 @@ declare global {
 
 export function BookingForm({ roomTypeId, checkIn, checkOut, guests, maxGuests }: { roomTypeId: string; checkIn: string; checkOut: string; guests: number; maxGuests: number }) {
   const router = useRouter();
+  const auth = useAuth();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [method, setMethod] = useState<"online" | "hotel">("online");
   const [form, setForm] = useState({ guestName: "", guestPhone: "", guestEmail: "", notes: "", guests });
-  const missing = bookingMissing({ name: form.guestName, phone: form.guestPhone, email: form.guestEmail });
+  const missing = [
+    ...(auth.signedIn ? [] : ["Sign in with Google or your phone number"]),
+    ...bookingMissing({ name: form.guestName, phone: form.guestPhone, email: form.guestEmail }),
+  ];
   const ready = missing.length === 0 && !busy;
 
   async function openRazorpay(c: Created) {
@@ -70,6 +75,7 @@ export function BookingForm({ roomTypeId, checkIn, checkOut, guests, maxGuests }
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    if (!auth.signedIn) return auth.openLogin("Sign in to book your room. The booking is saved to your account.");
     if (missing.length) return setError(`Please complete: ${missing[0]}.`);
     setBusy(true);
     try {
@@ -99,6 +105,12 @@ export function BookingForm({ roomTypeId, checkIn, checkOut, guests, maxGuests }
   return (
     <form className="card" onSubmit={submit} noValidate>
       <h3>Guest details</h3>
+      {!auth.signedIn && (
+        <div className="gate">
+          <p>Sign in with Google or your phone to confirm. The booking is saved to your account and history.</p>
+          <button type="button" className="btn small" onClick={() => auth.openLogin("Sign in with Google or your phone to book your room.")}>Sign in</button>
+        </div>
+      )}
       <div className="two-col">
         <div>
           <label htmlFor="gn">Full name</label>
