@@ -110,3 +110,15 @@ export const roomTypePatchSchema = z
     name: z.string().trim().min(2).max(60).optional(),
   })
   .strict();
+
+// Profile details a customer may edit. Email and phone are the login details and cannot be changed here.
+export const profileSchema = z
+  .object({
+    name: personName,
+    address: z
+      .string()
+      .trim()
+      .max(300, "Address is too long")
+      .regex(/^[^<>]*$/, "Address contains invalid characters"),
+  })
+  .strict();

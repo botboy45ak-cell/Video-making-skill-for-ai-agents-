@@ -112,6 +112,7 @@ export type Customer = {
   googleSub?: string;
   emailVerified: boolean;
   phoneVerified: boolean;
+  address?: string; // optional delivery address saved on the profile
   createdAt: string;
 };
 
