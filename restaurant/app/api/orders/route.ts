@@ -6,7 +6,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { audit } from "@/lib/audit";
 import { BusinessRuleError } from "@/lib/pricing";
 import { env } from "@/lib/env";
-import { getCustomerSessionFromRequest, linkToCustomer } from "@/lib/customer-auth";
+import { getCustomerById, getCustomerSessionFromRequest, linkToCustomer } from "@/lib/customer-auth";
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);
@@ -26,8 +26,17 @@ export async function POST(req: Request) {
   const parsed = checkoutSchema.safeParse(body);
   if (!parsed.success) return apiError(400, parsed.error.issues[0]?.message ?? "Invalid order details.");
 
+  const account = await getCustomerById(session.sub);
+  if (!account) return apiError(401, "Please sign in again to place your order.");
+  // Name and phone come from the account when the form leaves them empty.
+  const details = {
+    ...parsed.data,
+    customerName: parsed.data.customerName || account.name || "Customer",
+    customerPhone: parsed.data.customerPhone || account.phone || "",
+  };
+
   try {
-    const { order, token, gatewayOrderId } = await createOrder(parsed.data, ip);
+    const { order, token, gatewayOrderId } = await createOrder(details, ip);
     await linkToCustomer("order", order.id, session.sub);
     return NextResponse.json(
       {

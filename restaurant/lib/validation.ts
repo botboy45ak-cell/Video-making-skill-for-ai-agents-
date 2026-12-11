@@ -31,8 +31,9 @@ export const checkoutSchema = z
       )
       .min(1)
       .max(30),
-    customerName: personName,
-    customerPhone: indianPhone,
+    // Optional: a signed-in customer's verified name and phone are used when these are empty.
+    customerName: z.union([personName, z.literal("")]).optional(),
+    customerPhone: z.union([indianPhone, z.literal("")]).optional(),
     customerAddress: z.string().trim().min(10).max(250),
     paymentMethod: z.enum(["cod", "online"]),
   })
@@ -70,8 +71,9 @@ export const bookingSchema = z
     checkIn: DATE,
     checkOut: DATE,
     guests: z.number().int().min(1).max(8),
-    guestName: personName,
-    guestPhone: indianPhone,
+    // Optional: a signed-in customer's verified name, phone, and email are used when these are empty.
+    guestName: z.union([personName, z.literal("")]).optional(),
+    guestPhone: z.union([indianPhone, z.literal("")]).optional(),
     guestEmail: z.union([z.email().max(120), z.literal("")]).optional(),
     paymentMethod: z.enum(["online", "hotel"]),
     notes: z.string().trim().max(300).optional(),

@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { SignJWT, jwtVerify } from "jose";
 import { requireSessionSecret } from "./env";
-import { transact, newId, type Customer } from "./db";
+import { transact, read, newId, type Customer } from "./db";
 import { sessionCookieOptions } from "./cookie-options";
 import { tokenFromRequest } from "./session-token";
 
@@ -83,4 +83,9 @@ export async function linkToCustomer(kind: "order" | "booking", recordId: string
     const rec = list.find((r) => r.id === recordId);
     if (rec) rec.customerId = customerId;
   });
+}
+
+// The account behind a signed-in session (used to fill in name, phone, and email).
+export async function getCustomerById(id: string): Promise<Customer | null> {
+  return read((db) => (db.customers ?? []).find((c) => c.id === id) ?? null);
 }

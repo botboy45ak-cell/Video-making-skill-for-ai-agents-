@@ -113,12 +113,12 @@ export function BookingForm({ roomTypeId, checkIn, checkOut, guests, maxGuests }
       )}
       <div className="two-col">
         <div>
-          <label htmlFor="gn">Full name</label>
-          <input id="gn" required minLength={2} maxLength={60} autoComplete="name" value={form.guestName} onChange={(e) => setForm({ ...form, guestName: e.target.value })} />
+          <label htmlFor="gn">Full name <span className="muted small">(optional, taken from your account)</span></label>
+          <input id="gn" minLength={2} maxLength={60} autoComplete="name" value={form.guestName} onChange={(e) => setForm({ ...form, guestName: e.target.value })} />
         </div>
         <div>
-          <label htmlFor="gp">Mobile number</label>
-          <input id="gp" required inputMode="tel" autoComplete="tel" placeholder="98765 43210" value={form.guestPhone} onChange={(e) => setForm({ ...form, guestPhone: e.target.value })} />
+          <label htmlFor="gp">Mobile number <span className="muted small">(optional)</span></label>
+          <input id="gp" inputMode="tel" autoComplete="tel" placeholder="98765 43210" value={form.guestPhone} onChange={(e) => setForm({ ...form, guestPhone: e.target.value })} />
         </div>
       </div>
       <div className="two-col">

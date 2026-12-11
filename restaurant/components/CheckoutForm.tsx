@@ -177,9 +177,9 @@ export function CheckoutForm() {
             <button type="button" className="btn small" onClick={() => auth.openLogin("Sign in with Google or your phone to place your order.")}>Sign in</button>
           </div>
         )}
-        <label htmlFor="n">Full name</label>
+        <label htmlFor="n">Full name <span className="muted small">(optional, taken from your account)</span></label>
         <input id="n" autoComplete="name" maxLength={60} value={form.customerName} onChange={(e) => setForm({ ...form, customerName: e.target.value })} />
-        <label htmlFor="p">Mobile number</label>
+        <label htmlFor="p">Mobile number <span className="muted small">(optional, taken from your account)</span></label>
         <input id="p" inputMode="tel" autoComplete="tel" placeholder="98765 43210" maxLength={16} value={form.customerPhone} onChange={(e) => setForm({ ...form, customerPhone: e.target.value })} />
         <label htmlFor="a">Delivery address</label>
         <textarea id="a" autoComplete="street-address" maxLength={250} value={form.customerAddress} onChange={(e) => setForm({ ...form, customerAddress: e.target.value })} />

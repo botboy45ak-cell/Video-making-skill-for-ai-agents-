@@ -12,16 +12,18 @@ export function checkoutMissing(input: { name: string; phone: string; address: s
   const missing: string[] = [];
   if (input.cartCount === 0) missing.push("Add at least one dish to your cart");
   if (input.hasUnavailable) missing.push("Remove unavailable dishes from your cart");
-  if (!nameOk(input.name)) missing.push("Your full name (at least 2 letters)");
-  if (!phoneOk(input.phone)) missing.push("A valid 10-digit mobile number");
+  // Name and phone are optional: the signed-in account supplies them. Only typed values are checked.
+  if (input.name.trim() && !nameOk(input.name)) missing.push("Your name (at least 2 letters, or leave it empty)");
+  if (input.phone.trim() && !phoneOk(input.phone)) missing.push("A valid 10-digit mobile number, or leave it empty");
   if (input.address.trim().length < 10) missing.push("Delivery address (at least 10 characters)");
   return missing;
 }
 
 export function bookingMissing(input: { name: string; phone: string; email: string }): string[] {
   const missing: string[] = [];
-  if (!nameOk(input.name)) missing.push("Guest full name (at least 2 letters)");
-  if (!phoneOk(input.phone)) missing.push("A valid 10-digit mobile number");
+  // Name and phone are optional: the signed-in account supplies them. Only typed values are checked.
+  if (input.name.trim() && !nameOk(input.name)) missing.push("Guest name (at least 2 letters, or leave it empty)");
+  if (input.phone.trim() && !phoneOk(input.phone)) missing.push("A valid 10-digit mobile number, or leave it empty");
   if (!emailOk(input.email)) missing.push("A valid email address, or leave it empty");
   return missing;
 }

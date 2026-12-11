@@ -4,7 +4,7 @@ import { createBooking, BookingError } from "@/lib/bookings";
 import { apiError, getClientIp, isSameOrigin, NO_STORE, readJson } from "@/lib/http";
 import { rateLimit } from "@/lib/rate-limit";
 import { env } from "@/lib/env";
-import { getCustomerSessionFromRequest, linkToCustomer } from "@/lib/customer-auth";
+import { getCustomerById, getCustomerSessionFromRequest, linkToCustomer } from "@/lib/customer-auth";
 
 export async function POST(req: Request) {
   const ip = getClientIp(req);
@@ -18,11 +18,18 @@ export async function POST(req: Request) {
   const parsed = bookingSchema.safeParse(await readJson(req));
   if (!parsed.success) return apiError(400, parsed.error.issues[0]?.message ?? "Please check your booking details.");
 
+  const account = await getCustomerById(session.sub);
+  if (!account) return apiError(401, "Please sign in again to book a room.");
+  // Name, phone, and email come from the account when the form leaves them empty.
+  const details = {
+    ...parsed.data,
+    guestName: parsed.data.guestName || account.name || "Guest",
+    guestPhone: parsed.data.guestPhone || account.phone || "",
+    guestEmail: parsed.data.guestEmail || account.email || undefined,
+  };
+
   try {
-    const { booking, token, gatewayOrderId } = await createBooking(
-      { ...parsed.data, guestEmail: parsed.data.guestEmail || undefined },
-      ip,
-    );
+    const { booking, token, gatewayOrderId } = await createBooking(details, ip);
     await linkToCustomer("booking", booking.id, session.sub);
     return NextResponse.json(
       {
