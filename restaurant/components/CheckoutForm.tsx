@@ -189,6 +189,11 @@ export function CheckoutForm({ settings }: { settings: CheckoutSettings }) {
         <h3 style={{ marginTop: 18 }}>Payment</h3>
         <label className="radio"><input type="radio" name="pm" checked={method === "online"} onChange={() => setMethod("online")} />Pay online (UPI / Card / Net banking)</label>
         <label className="radio"><input type="radio" name="pm" checked={method === "cod"} onChange={() => setMethod("cod")} />Cash on delivery</label>
+        <p className="muted small payment-note" role="note">
+          {method === "cod"
+            ? "Selected: you pay in cash or UPI while receiving your order. Nothing is charged now."
+            : "Selected: you pay securely now. In this demo no real money is charged."}
+        </p>
 
         {missing.length > 0 && (
           <div className="missing" role="status" aria-live="polite">

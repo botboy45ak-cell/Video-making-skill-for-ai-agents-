@@ -10,18 +10,24 @@ function mark(defs: Omit<Step, "current">[], cancelled: boolean): Step[] {
 export function orderSteps(o: { status: string; paymentMethod: string; paymentStatus: string }) {
   const delivered = o.status === "delivered";
   const cancelled = o.status === "cancelled";
+  // Cash on delivery has no payment step of its own: the customer pays when the order arrives,
+  // so that is described in the Delivered step instead of a separate step that can be "completed".
+  const payment =
+    o.paymentMethod === "cod"
+      ? []
+      : [{ key: "payment", label: "Payment confirmed", hint: "Your payment was verified.", done: o.paymentStatus === "paid" }];
   const steps = mark(
     [
       { key: "placed", label: "Order received", hint: "We have your order.", done: true },
-      {
-        key: "payment",
-        label: o.paymentMethod === "cod" ? "Pay on delivery" : "Payment confirmed",
-        hint: o.paymentMethod === "cod" ? "Pay the delivery person in cash or UPI." : "Your payment was verified.",
-        done: o.paymentMethod === "cod" ? delivered : o.paymentStatus === "paid",
-      },
+      ...payment,
       { key: "preparing", label: "Cooking", hint: "The kitchen is preparing your food.", done: ["preparing", "out_for_delivery", "delivered"].includes(o.status) },
       { key: "out", label: "On the way", hint: "Your rider is heading to you.", done: ["out_for_delivery", "delivered"].includes(o.status) },
-      { key: "delivered", label: "Delivered", hint: "Enjoy your meal!", done: delivered },
+      {
+        key: "delivered",
+        label: "Delivered",
+        hint: o.paymentMethod === "cod" ? "Enjoy your meal! Pay the rider in cash or UPI on arrival." : "Enjoy your meal!",
+        done: delivered,
+      },
     ],
     cancelled,
   );
