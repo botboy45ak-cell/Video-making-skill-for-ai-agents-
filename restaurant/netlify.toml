@@ -11,6 +11,10 @@
   # Netlify's project folder is read-only at runtime, so the demo data file goes to /tmp.
   DB_PATH = "/tmp/spice-garden/db.json"
 
+# Netlify's Next.js runtime: runs the server pages and API routes.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
 [[headers]]
   for = "/*"
   [headers.values]
