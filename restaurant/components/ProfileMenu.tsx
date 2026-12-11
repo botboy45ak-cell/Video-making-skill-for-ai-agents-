@@ -38,7 +38,7 @@ export function ProfileMenu() {
     return () => { document.removeEventListener("keydown", onKey); document.removeEventListener("mousedown", onDown); };
   }, [open]);
 
-  const initial = (name || "?").trim().charAt(0).toUpperCase();
+  const initial = name.trim().charAt(0).toUpperCase();
 
   async function signOut() {
     setOpen(false);
@@ -56,7 +56,12 @@ export function ProfileMenu() {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        {initial}
+        {initial || (
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" />
+          </svg>
+        )}
       </button>
       {open && (
         <div className="profile-panel" role="dialog" aria-label="Your profile">
