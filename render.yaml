@@ -7,14 +7,12 @@ services:
     plan: free
     region: singapore
     rootDir: restaurant          # the website lives in this folder of the repository
-    buildCommand: npm ci && npm run build
+    buildCommand: npm ci --include=dev && npm run build  # --include=dev: TypeScript tools are needed to build
     startCommand: npx next start -H 0.0.0.0 -p $PORT
     healthCheckPath: /
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: NODE_ENV
-        value: production
       # Random secret that signs login sessions. Render creates it for you.
       - key: SESSION_SECRET
         generateValue: true
