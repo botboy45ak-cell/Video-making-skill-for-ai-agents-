@@ -11,7 +11,7 @@ export const MENU_GROUPS: { slug: string; label: string; blurb: string; categori
 export const MENU_CATEGORIES = MENU_GROUPS.flatMap((g) => g.categories);
 
 // Bump this when the seed menu changes. The database replaces its menu when the version differs.
-export const MENU_VERSION = 5;
+export const MENU_VERSION = 6;
 
 type Seed = Omit<MenuItem, "available" | "image"> & { image?: string };
 const d = (id: string, name: string, description: string, category: string, rupees: number, vegetarian: boolean, emoji: string, image: string | undefined): Seed => ({
@@ -27,7 +27,7 @@ const SEED: Seed[] = [
   d("m-dal-tadka", "Dal Tadka", "Yellow lentils tempered with garlic, cumin and red chilli.", "Dal & Thali", 180, true, "🥣", "/images/dal-tadka.jpg"),
   d("m-thali", "Bihari Thali", "Dal, sabzi, rice, roti, papad, salad and a sweet.", "Dal & Thali", 250, true, "🍛", "/images/thali.jpg"),
   d("m-naan", "Butter Naan", "Clay-oven bread brushed with fresh butter.", "Breads", 40, true, "🫓", "/images/butter-naan.jpg"),
-  d("m-roti", "Tandoori Roti", "Whole-wheat roti from the tandoor.", "Breads", 20, true, "🫓", undefined),
+  d("m-roti", "Tandoori Roti", "Whole-wheat roti from the tandoor.", "Breads", 20, true, "🫓", "/images/tandoori-roti.jpg"),
   d("m-garlic-naan", "Garlic Naan", "Naan topped with garlic and coriander.", "Breads", 60, true, "🧄", "/images/garlic-naan.jpg"),
   d("m-pulao", "Vegetable Pulao", "Basmati rice with peas, carrots, cashews and whole spices.", "Veg Rice", 200, true, "🍚", "/images/veg-pulao.jpg"),
   d("m-veg-biryani", "Veg Biryani", "Fragrant basmati layered with seasonal vegetables and saffron.", "Veg Rice", 240, true, "🍛", "/images/veg-biryani.jpg"),
@@ -45,9 +45,9 @@ const SEED: Seed[] = [
   d("m-rasmalai", "Rasmalai", "Soft cottage cheese discs in saffron-cardamom milk.", "Mithai", 110, true, "🍥", "/images/rasmalai.jpg"),
   d("m-kheer", "Kheer", "Slow-simmered rice pudding with cardamom and pistachio.", "Desserts", 90, true, "🥛", "/images/kheer.jpg"),
   // Drinks
-  d("m-lassi", "Sweet Lassi", "Chilled yogurt drink with cardamom.", "Lassi & Juices", 90, true, "🥛", undefined),
+  d("m-lassi", "Sweet Lassi", "Chilled yogurt drink with cardamom.", "Lassi & Juices", 90, true, "🥛", "/images/dessert-lassi.jpg"),
   d("m-mango-lassi", "Mango Lassi", "Thick mango and yogurt blend, lightly sweetened.", "Lassi & Juices", 110, true, "🥭", "/images/mango-lassi.jpg"),
-  d("m-nimbu", "Fresh Nimbu Pani", "Fresh lime, black salt and a hint of mint.", "Lassi & Juices", 60, true, "🍋", undefined),
+  d("m-nimbu", "Fresh Nimbu Pani", "Fresh lime, black salt and a hint of mint.", "Lassi & Juices", 60, true, "🍋", "/images/nimbu-pani.jpg"),
   d("m-chai", "Masala Chai", "Milk tea brewed with ginger, cardamom and cinnamon.", "Chai & Coffee", 40, true, "☕", "/images/masala-chai.jpg"),
   d("m-coffee", "Filter Coffee", "South-style filter coffee, strong and frothy.", "Chai & Coffee", 60, true, "☕", "/images/filter-coffee.jpg"),
 ];
