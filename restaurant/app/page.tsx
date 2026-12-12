@@ -33,8 +33,8 @@ export default async function Home() {
 
   return (
     <div className="ed">
-      {/* FIRST SCREEN: working tools first. Status, booking bar, order button. */}
-      <section className="ed-hero" aria-label="Welcome">
+      {/* FIRST SCREEN: food ordering first */}
+      <section className="ed-hero" aria-label="Order food">
         <div className="container ed-hero-grid">
           <div className="ed-hero-copy">
             <p className="ed-status ed-in" style={{ animationDelay: "0.05s" }}>
@@ -43,16 +43,29 @@ export default async function Home() {
               <span className="ed-status-hours"> · {settings.hours}</span>
             </p>
             <h1 className="ed-display">
-              <span className="ed-in" style={{ animationDelay: "0.15s" }}>Recipes passed down,</span>
-              <span className="ed-in" style={{ animationDelay: "0.3s" }}><em>served fresh</em> daily.</span>
+              <span className="ed-in" style={{ animationDelay: "0.15s" }}>Order fresh food,</span>
+              <span className="ed-in" style={{ animationDelay: "0.3s" }}><em>made today.</em></span>
             </h1>
-            <div className="ed-actions ed-in" style={{ animationDelay: "0.45s" }}>
-              <Link className="btn" href="/menu">Order now</Link>
-              <Link className="btn secondary" href="/rooms">See rooms</Link>
+            <p className="ed-lead ed-in" style={{ animationDelay: "0.42s" }}>
+              Bihari and North Indian classics from our kitchen. Add to your cart, pay online or on delivery, and track it live.
+            </p>
+            <div className="ed-actions ed-in" style={{ animationDelay: "0.55s" }}>
+              <Link className="btn" href="/menu">Order food</Link>
+              <Link className="btn secondary" href="/menu">Browse full menu</Link>
             </div>
-            <div className="ed-book ed-in" style={{ animationDelay: "0.6s" }}>
-              <p className="ed-book-label">Check room availability</p>
-              <BookingBar />
+            <div className="ed-quick ed-in" style={{ animationDelay: "0.7s" }} aria-label="Popular dishes">
+              <p className="ed-book-label">Popular right now</p>
+              <ul>
+                {signature.map((item) => (
+                  <li key={item.id}>
+                    <span className="ed-quick-name">
+                      <strong>{item.name}</strong>
+                      <span className="muted small">{formatMoney(item.pricePaise)}</span>
+                    </span>
+                    <QuickAdd id={item.id} name={item.name} available={item.available} />
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
           <figure className="ed-hero-media">
@@ -84,26 +97,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* SIGNATURE DISHES: add to cart right here */}
-      <section className="ed-section" aria-labelledby="sig-title">
-        <div className="container">
-          <div className="ed-head-row ed-reveal">
-            <div>
-              <p className="ed-kicker">Order from here</p>
-              <h2 id="sig-title">Guests come back for these.</h2>
-            </div>
-            <Link className="ed-text-link" href="/menu">Full menu →</Link>
-          </div>
-          <div className="ed-dishes">
-            {signature.map((item, i) => (
-              <div key={item.id} className={`ed-dish ed-dish-${i} ed-reveal`}>
-                <DishCard item={item} action={<QuickAdd id={item.id} name={item.name} available={item.available} />} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ROOMS: prices and live tonight availability */}
       <section className="ed-section ed-rooms" id="rooms" aria-labelledby="rooms-title">
         <div className="container">
@@ -113,6 +106,10 @@ export default async function Home() {
               <h2 id="rooms-title">Your home away from home.</h2>
             </div>
             <Link className="ed-text-link" href="/rooms">See all rooms →</Link>
+          </div>
+          <div className="ed-book ed-reveal">
+            <p className="ed-book-label">Check room availability</p>
+            <BookingBar />
           </div>
           <ul className="ed-room-list">
             {roomTypes.map((rt) => {
@@ -143,10 +140,10 @@ export default async function Home() {
       <section className="ed-closing">
         <img src="/images/hero.jpg" alt="" aria-hidden="true" loading="lazy" />
         <div className="container ed-closing-inner ed-reveal">
-          <p className="ed-kicker">Hungry or on holiday?</p>
+          <p className="ed-kicker">Hungry or stay the night?</p>
           <h2>Your table or your room is ready.</h2>
           <div className="ed-actions ed-actions-center">
-            <Link className="btn" href="/menu">Order now</Link>
+            <Link className="btn" href="/menu">Order food</Link>
             <Link className="btn secondary" href="/rooms">See rooms</Link>
           </div>
         </div>
