@@ -744,3 +744,6 @@ footer.site { border-top: 1px solid rgba(201, 162, 77, .35); }
 .ed-quick .btn.small { background: var(--gold); color: var(--ink); border-color: var(--gold); }
 .ed-quick .stepper { background: #fff; }
 .ed-hero .ed-book-label { color: var(--gold); }
+
+/* Menu page header: text sits at the bottom of the dark block */
+.menu-banner { display: flex; align-items: flex-end; min-height: 300px; padding-bottom: 48px; }
