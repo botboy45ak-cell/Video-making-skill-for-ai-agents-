@@ -624,3 +624,89 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
   .ed *, .ed *::before, .ed *::after { animation: none !important; transition: none !important; }
 }
+
+/* =========================================================
+   Motion and polish (site-wide)
+   ========================================================= */
+
+/* Buttons: a small press, and a shine that sweeps across on hover */
+.btn { transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, background .3s ease, color .3s ease; }
+.btn:not(:disabled):active { transform: scale(.97); }
+.btn-compact {
+  position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 18px; font-size: .86rem; letter-spacing: .02em; border-radius: 999px; width: auto;
+}
+.btn-compact::after {
+  content: ""; position: absolute; top: 0; left: -80%; width: 50%; height: 100%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, .55), transparent);
+  transform: skewX(-18deg); transition: left .7s cubic-bezier(.2,.7,.2,1); pointer-events: none;
+}
+.btn-compact:not(:disabled):hover::after { left: 130%; }
+.btn-arrow { display: inline-block; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.btn-compact:not(:disabled):hover .btn-arrow { transform: translateX(4px); }
+
+/* Inputs */
+input, select, textarea { transition: border-color .25s ease, box-shadow .25s ease, background .25s ease; }
+
+/* Navigation: an underline that draws in on hover */
+.navlinks > a:not(.cta):not(.cartlink) { position: relative; }
+.navlinks > a:not(.cta):not(.cartlink)::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: var(--gold);
+  transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.2,1);
+}
+.navlinks > a:not(.cta):not(.cartlink):hover::after { transform: scaleX(1); }
+.cartlink { position: relative; transition: color .25s ease; }
+.cartlink:hover { color: var(--gold); }
+
+/* Footer links */
+footer.site a { transition: color .25s ease, letter-spacing .3s ease; }
+footer.site a:hover { color: var(--gold); }
+footer.site h4 { letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; color: var(--gold); }
+footer.site { border-top: 1px solid rgba(201, 162, 77, .35); }
+
+/* Page banners: a gold hairline, and the title rises in */
+.page-banner { position: relative; }
+.page-banner::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .5; }
+.page-banner .eyebrow, .page-banner h1, .page-banner p { animation: edIn .9s cubic-bezier(.2,.7,.2,1) both; }
+.page-banner h1 { animation-delay: .1s; }
+.page-banner p { animation-delay: .22s; }
+
+/* Cart bar slides up from the bottom; the button stays eye-catching */
+.cartbar { animation: barUp .6s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes barUp { from { transform: translateY(100%); } to { transform: none; } }
+
+/* Current checkout step pulses gently */
+.step.current .step-dot { animation: stepPulse 2.2s ease-in-out infinite; }
+@keyframes stepPulse { 0%, 100% { box-shadow: 0 0 0 5px var(--gold-soft); } 50% { box-shadow: 0 0 0 10px rgba(201, 162, 77, .12); } }
+
+/* Cards: lift and image zoom on hover */
+.card { transition: box-shadow .35s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
+.card:hover { box-shadow: var(--shadow-sm); }
+.room { transition: box-shadow .35s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
+.room:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.room:hover .room-img { transform: scale(1.04); }
+.room-img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.dish-img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.dish:hover .dish-img { transform: scale(1.05); }
+.history { transition: box-shadow .3s ease, transform .3s ease; }
+.history:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.menu-tab { transition: background .3s ease, color .3s ease, transform .25s ease, border-color .3s ease; }
+.menu-tab:not(.on):hover { transform: translateY(-2px); border-color: var(--gold); }
+.stepper button { transition: transform .2s ease, background .2s ease; }
+.stepper button:active { transform: scale(.85); }
+.auth-tab { animation: tabRise .6s cubic-bezier(.2,.7,.2,1) both .4s; }
+@keyframes tabRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* Scroll-in for content blocks (browsers with scroll timelines only) */
+@supports (animation-timeline: view()) {
+  .card, .room, .mini-room, .serve-card, .feature, .history, .stat, .tile, .dish, .line-item {
+    animation: scroll-rise linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Motion off for people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

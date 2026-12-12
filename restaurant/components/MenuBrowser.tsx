@@ -94,7 +94,7 @@ export function MenuBrowser({ items, groups }: { items: MenuItem[]; groups: Grou
       <div className="cartbar">
         <div className="container cartbar-inner">
           <span>{count === 0 ? "Your cart is empty" : `${count} item${count > 1 ? "s" : ""} in your cart`}</span>
-          <Link className="btn" href="/checkout">Review &amp; checkout →</Link>
+          <Link className="btn btn-compact" href="/checkout">Review &amp; checkout <span className="btn-arrow" aria-hidden="true">→</span></Link>
         </div>
       </div>
     </div>

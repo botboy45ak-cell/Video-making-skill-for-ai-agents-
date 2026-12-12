@@ -207,7 +207,7 @@ export function CheckoutForm({ settings }: { settings: CheckoutSettings }) {
           </div>
         )}
         {error && <div className="error" role="alert">{error}</div>}
-        <button className={`btn btn-block${ready ? "" : " is-muted"}`} type="submit" disabled={!ready} aria-disabled={!ready} style={{ marginTop: 16 }}>
+        <button className={`btn btn-compact${ready ? "" : " is-muted"}`} type="submit" disabled={!ready} aria-disabled={!ready} style={{ marginTop: 16 }}>
           {busy ? "Placing order…" : ready ? `Place order · ${formatMoney(total)}` : "Complete the details above"}
         </button>
       </form>
