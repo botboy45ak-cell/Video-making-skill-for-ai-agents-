@@ -724,3 +724,16 @@ footer.site { border-top: 1px solid rgba(201, 162, 77, .35); }
 .ed-free.yes { background: #e3f4e8; color: var(--ok); }
 .ed-free.no { background: #fbe4e1; color: var(--bad); }
 .ed-hero .ed-facts { display: none; }
+
+/* Hero quick order: popular dishes with add-to-cart, shown right under the buttons */
+.ed-quick { margin-top: 34px; max-width: 560px; }
+.ed-quick ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.ed-quick li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .14); transition: padding .3s ease; }
+.ed-quick li:hover { padding-left: 8px; }
+.ed-quick-name { display: grid; gap: 2px; }
+.ed-quick-name strong { font-family: var(--serif); font-size: 1.25rem; font-weight: 500; color: #fff; }
+.ed-quick-name .muted { color: rgba(255, 255, 255, .6) !important; }
+.ed-quick .ed-book-label { color: var(--gold); }
+.ed-quick .btn.small { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.ed-quick .stepper { background: #fff; }
+.ed-hero .ed-book-label { color: var(--gold); }
