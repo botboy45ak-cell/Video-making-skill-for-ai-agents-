@@ -13,6 +13,14 @@ export const dynamic = "force-dynamic";
 
 const SIGNATURE_IDS = ["m-litti", "m-butter-chicken", "m-biryani"];
 
+// One photo per menu category, generated for this site.
+const GROUP_PHOTOS: Record<string, string> = {
+  veg: "/images/category-veg.jpg",
+  "non-veg": "/images/category-non-veg.jpg",
+  sweets: "/images/category-sweets.jpg",
+  drinks: "/images/category-drinks.jpg",
+};
+
 export default async function Home() {
   const [{ menu, roomTypes }, settings] = await Promise.all([
     read((db) => ({ menu: db.menu as MenuItem[], roomTypes: db.roomTypes })),
@@ -86,6 +94,7 @@ export default async function Home() {
             {MENU_GROUPS.map((g, i) => (
               <li key={g.slug} className="ed-reveal">
                 <Link href={`/menu#${g.slug}`} className="ed-index-row">
+                  <img className="ed-index-img" src={GROUP_PHOTOS[g.slug]} alt="" loading="lazy" />
                   <span className="ed-no">{String(i + 1).padStart(2, "0")}</span>
                   <span className="ed-index-name">{g.label}</span>
                   <span className="ed-index-blurb">{g.blurb}</span>
