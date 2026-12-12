@@ -747,3 +747,10 @@ footer.site { border-top: 1px solid rgba(201, 162, 77, .35); }
 
 /* Menu page header: text sits at the bottom of the dark block */
 .menu-banner { display: flex; align-items: flex-end; min-height: 300px; padding-bottom: 48px; }
+
+/* Hero: room stay link under the food buttons */
+.ed-stay { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 10px 18px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; color: #fff; text-decoration: none; font-size: .92rem; transition: border-color .3s ease, background .3s ease; }
+.ed-stay:hover, .ed-stay:focus-visible { border-color: var(--gold); background: rgba(201, 162, 77, .12); }
+.ed-stay-tag { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.ed-stay-arrow { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.ed-stay:hover .ed-stay-arrow { transform: translateX(5px); }

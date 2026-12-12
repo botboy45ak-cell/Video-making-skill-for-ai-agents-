@@ -61,6 +61,11 @@ export default async function Home() {
               <Link className="btn" href="/menu">Order food</Link>
               <Link className="btn secondary" href="/menu">Browse full menu</Link>
             </div>
+            <Link href="/rooms" className="ed-stay ed-in" style={{ animationDelay: "0.62s" }}>
+              <span className="ed-stay-tag">Staying the night?</span>
+              <span>Rooms from {formatMoney(Math.min(...roomTypes.map((r) => r.pricePaise)))} / night</span>
+              <span aria-hidden="true" className="ed-stay-arrow">→</span>
+            </Link>
             <div className="ed-quick ed-in" style={{ animationDelay: "0.7s" }} aria-label="Popular dishes">
               <p className="ed-book-label">Popular right now</p>
               <ul>
