@@ -10,7 +10,7 @@ export default async function MenuPage() {
   const menu = await read((db) => db.menu as MenuItem[]);
   return (
     <>
-      <section className="page-banner">
+      <section className="page-banner menu-banner">
         <div className="container">
           <span className="eyebrow" style={{ color: "var(--gold)" }}>Menu</span>
           <h1>Crafted with patience.</h1>
