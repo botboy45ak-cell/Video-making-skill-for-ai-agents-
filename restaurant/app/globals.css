@@ -710,3 +710,17 @@ footer.site { border-top: 1px solid rgba(201, 162, 77, .35); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Home first screen: live status, booking bar, free rooms tonight */
+.ed-status { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .9rem; color: rgba(255, 255, 255, .85); margin: 0 0 22px; }
+.ed-status-hours { color: rgba(255, 255, 255, .6); }
+.ed-dot { width: 10px; height: 10px; border-radius: 50%; background: #6b6259; flex: none; }
+.ed-dot.on { background: #4ade80; box-shadow: 0 0 0 0 rgba(74, 222, 128, .6); animation: livePulse 2s infinite; }
+@keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, .55); } 70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); } 100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); } }
+.ed-book { margin-top: 36px; background: var(--paper); color: var(--text); border-radius: 14px; padding: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); max-width: 620px; }
+.ed-book-label { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); font-weight: 600; margin: 0 0 10px; }
+.ed-book .bookbar { margin: 0; }
+.ed-free { display: inline-block; margin-top: 6px; font-size: .78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; width: fit-content; }
+.ed-free.yes { background: #e3f4e8; color: var(--ok); }
+.ed-free.no { background: #fbe4e1; color: var(--bad); }
+.ed-hero .ed-facts { display: none; }
